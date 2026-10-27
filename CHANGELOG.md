@@ -4,6 +4,98 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.7.0 — 2026-10-27 — 22.280477556880594
+
+**Gain: 0.000268053746** over v1.6.0, **0.010923197657** over the v4 baseline.
+76 whole puzzles differ from v4; v1.7 upgrades 37 of them with a full `fq` sweep.
+500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.6.0) | 22.28074561062654 |
+| New total | 22.280477556880594 |
+| Gain this jump | 0.000268053746 |
+| Gain vs v4 baseline | 0.010923197657 |
+| Puzzles different from v4 | 76 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `7ab279653e6494643f129e9064b54c2426338bdc2b2cdc0575efc16784a3e7f8` |
+
+Trigger: the public-source searches were exhausted — the scans of the lightningv08
+layout atlas, lucifer19's *think-pack-ship* inputs, the newer portfolios and thousands
+of exact-rational certificates all returned **0 wins** — so v1.6's own unfinished step
+was finally run properly. evand's `fq` refiner was applied to **every one of the 76
+replacement layouts**, in both modes (kick `--loosen 1.01 --kick 0.004`; shrink/hop
+`--loosen 1.02 --shrink --hops 8 --hop-sigma 0.01`) with seeds 1 and 2: 304 `quench`
+runs. **40 of the 76 had never been locally refined** — the earlier batches covered only
+36 — and those 40 supplied almost all of the gain. 37 puzzles beat their current `L` by
+more than the `1e-7` screen; each is stored whole, as binary64 `repr(float)` text, in
+`data/fq_v17_refinement.csv` (donor `fq_v17_refinement`).
+
+The five biggest wins are `934` (0.001951) + `649` (0.001369) + `755` (0.001249) + `816` (0.001118) + `919` (0.000550) in `L`; together they are 82.2% of this jump.
+18 of the 37 are `L` gains above `1e-5`. This is what the earlier passes were
+leaving on the table: v1.3, v1.5 and v1.6 only ever re-refined layouts that had *already*
+been through `fq`, so they were measuring second-order squeezes of a handful of puzzles,
+while most of the 76 had never been offered to the refiner at all.
+
+<details open>
+<summary>The 37 replacements, ranked by ΔL in this jump</summary>
+
+| n | ΔL vs v1.6 | contribution | mode | seed |
+|---:|---:|---:|---|---:|
+| 934 | 0.001951010 | 0.000063839 | kick | 2 |
+| 649 | 0.001368677 | 0.000053725 | kick | 2 |
+| 755 | 0.001249168 | 0.000045462 | shrink | 2 |
+| 816 | 0.001118188 | 0.000039144 | kick | 2 |
+| 919 | 0.000549961 | 0.000018142 | shrink | 2 |
+| 923 | 0.000524061 | 0.000017250 | kick | 2 |
+| 924 | 0.000198197 | 0.000006520 | kick | 1 |
+| 601 | 0.000151740 | 0.000006190 | shrink | 1 |
+| 690 | 0.000132710 | 0.000005052 | shrink | 1 |
+| 546 | 0.000056703 | 0.000002427 | shrink | 1 |
+| 739 | 0.000042337 | 0.000001557 | shrink | 2 |
+| 794 | 0.000042337 | 0.000001502 | shrink | 2 |
+| 976 | 0.000041035 | 0.000001313 | shrink | 1 |
+| 465 | 0.000037922 | 0.000001759 | kick | 2 |
+| 600 | 0.000037716 | 0.000001540 | kick | 2 |
+| 682 | 0.000017991 | 0.000000689 | shrink | 1 |
+| 997 | 0.000017729 | 0.000000561 | kick | 1 |
+| 694 | 0.000011508 | 0.000000437 | shrink | 1 |
+| 646 | 0.000007695 | 0.000000303 | kick | 2 |
+| 860 | 0.000006048 | 0.000000206 | kick | 1 |
+| 991 | 0.000005001 | 0.000000159 | kick | 2 |
+| 915 | 0.000001955 | 0.000000065 | shrink | 2 |
+| 977 | 0.000000889 | 0.000000028 | shrink | 1 |
+| 980 | 0.000000884 | 0.000000028 | shrink | 1 |
+| 704 | 0.000000825 | 0.000000031 | kick | 2 |
+| 598 | 0.000000549 | 0.000000022 | shrink | 2 |
+| 750 | 0.000000379 | 0.000000014 | shrink | 1 |
+| 683 | 0.000000360 | 0.000000014 | shrink | 1 |
+| 582 | 0.000000251 | 0.000000010 | shrink | 1 |
+| 446 | 0.000000251 | 0.000000012 | shrink | 1 |
+| 791 | 0.000000251 | 0.000000009 | shrink | 2 |
+| 405 | 0.000000251 | 0.000000012 | shrink | 1 |
+| 848 | 0.000000248 | 0.000000009 | shrink | 1 |
+| 737 | 0.000000194 | 0.000000007 | shrink | 2 |
+| 736 | 0.000000144 | 0.000000005 | shrink | 1 |
+| 928 | 0.000000130 | 0.000000004 | shrink | 2 |
+| 501 | 0.000000116 | 0.000000005 | shrink | 1 |
+
+</details>
+
+The sweep supersedes the previous donor of all 37 puzzles: 16 came from
+`best_current.csv` (alexchilton v16), 8 from the v1.5 `fq` file, 6 from `kmmmvs` v56,
+6 from the v1.3 `fq` file and 1 (`n = 923`) from chaydavs. Because `n = 923` was
+chaydavs's only selected layout, that donor is no longer referenced; its entry was
+removed from `manifests/sources.json` and it remains credited in `THIRD_PARTY.md`. The
+donor count is unchanged at 17, all of them used by the result.
+
+Validation: structure OK; official total `22.280477556880594`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 17 donors.
+
+Commit: `feat(refine): full fq sweep over all 76 replaced layouts; official 22.2804775569, 0 rejected`.
+
 ## v1.6.0 — 2026-10-27 — 22.280745610626540
 
 **Gain: 0.000014366764** over v1.5.0, **0.010655143911** over the v4 baseline.

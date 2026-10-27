@@ -4,6 +4,69 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.4.0 — 2026-10-27 — 22.280922441940465
+
+**Gain: 0.002070028828** over v1.3.0, **0.010478312597** over the v4 baseline.
+76 whole puzzles differ from v4: 6 new replacements and 8 upgrades of puzzles
+that were already replaced. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.3.0) | 22.282992470768228 |
+| New total | 22.280922441940465 |
+| Gain this jump | 0.002070028828 |
+| Gain vs v4 baseline | 0.010478312597 |
+| Puzzles different from v4 | 76 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `73c656200c61806b875d7e16d4502052418e871a43281d0466f1a6fc5820b6f0` |
+
+Trigger: a scan of the newer public portfolios
+[`kmmmvs` v59](https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings)
+and
+[`alexchilton` v17](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit),
+plus about 5,600 exact-rational certificates from Mishapolk, Couzo and Joost de
+Winter. Fourteen CSV layouts beat the v1.3 layouts by `1.0e-7` to `1.2e-2` in
+`L`; they are copied verbatim into `data/v14_public_refresh.csv` (donor
+`v14_public_refresh`). The certificate layouts use the half-angle column
+`t = tan(theta/2)`; after correct conversion they added no improvement above
+the `1e-7` screen. Three earlier apparent certificate wins were an artifact of
+treating `t` as radians and were rejected by the official metric before being
+dropped.
+
+<details open>
+<summary>The 14 replacements, ranked by contribution</summary>
+
+| n | ΔL vs v1.3 | contribution | note |
+|---:|---:|---:|---|
+| 683 | 0.011530264 | 0.000441193 | upgraded layout |
+| 736 | 0.011376930 | 0.000419359 | upgraded layout |
+| 737 | 0.011086638 | 0.000408382 | upgraded layout |
+| 792 | 0.011210968 | 0.000398364 | upgraded layout |
+| 411 | 0.005090342 | 0.000251088 | new replacement |
+| 590 | 0.003395127 | 0.000139775 | new replacement |
+| 598 | 0.000191643 | 0.000007837 | upgraded layout |
+| 703 | 0.000060828 | 0.000002294 | new replacement |
+| 915 | 0.000025318 | 0.000000837 | upgraded layout |
+| 977 | 0.000025318 | 0.000000810 | upgraded layout |
+| 638 | 0.000001061 | 0.000000042 | upgraded layout |
+| 416 | 0.000000777 | 0.000000038 | new replacement |
+| 928 | 0.000000156 | 0.000000005 | new replacement |
+| 704 | 0.000000104 | 0.000000004 | new replacement |
+
+</details>
+
+Source mix of the 76 replacements: 33 from `best_current.csv` (dataset v16),
+9 from `kmmmvs` v56, 1 from `chaydavs` (MIT), 10 from Amund Kristiansen’s CC0
+packings, 9 refined here with `fq`, and 14 from the v1.4 refresh (9 from
+`kmmmvs` v59 `submission.csv`, 5 from alexchilton v17 `best_current.csv`).
+
+Validation: structure OK; official total `22.280922441940465`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 15 donors.
+
+Commit: `feat(merge): public v59/v17 refresh; official 22.2809224419, 0 rejected`.
+
 ## v1.3.0 — 2026-10-27 — 22.282992470768228
 
 **Gain: 0.000073391579** over v1.2.0, **0.008408283769** over the v4 baseline.

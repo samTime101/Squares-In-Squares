@@ -2,11 +2,11 @@
  "format_version": 1,
  "min_gain": 1e-06,
  "baseline_total": 22.291400754537293,
- "final_total": 22.283869565640465,
- "gain": 0.007531188896825428,
- "n_replaced": 54,
- "expected_final_sha256": "e864cf4ad4858fefe9305341497b9c704cb1e6dba3cefe4ce9623bd73aeb82da",
- "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from the source CSV; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps.",
+ "final_total": 22.283065862347105,
+ "gain": 0.008334892190188015,
+ "n_replaced": 62,
+ "expected_final_sha256": "1c84c3e0c81ac65881dd4b8cc22c31c9905969046dbbddc718770787418ff03a",
+ "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV and amundsk text sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps.",
  "replaced": [
   {
    "n": 232,
@@ -33,6 +33,19 @@
    "contribution": 0.00022355891837746297
   },
   {
+   "n": 334,
+   "source": "amundsk-issue798-n334/s334_amund.input.txt",
+   "source_sha256": "a68ea899d7093bbb996572cc65d52c774917728f324b253b4c36039957b58a85",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "232a0454cdd5739906f0a909375dafd453c124f23b15b4b733b384b6f91c1244",
+   "L_baseline": "18.79311520162702000000000000000000000000000000000000",
+   "L_final": "18.78694425188708761959188445798666264824720869721343",
+   "delta_L": 0.006170949739932041,
+   "contribution": 0.0003376593466935026
+  },
+  {
    "n": 335,
    "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
    "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
@@ -43,6 +56,32 @@
    "L_final": "18.80369543990848010000000000000000000000000000000000",
    "delta_L": 0.01918021567072259,
    "contribution": 0.0010479271268605684
+  },
+  {
+   "n": 343,
+   "source": "amundsk-issue798-n343/s343_amund.input.txt",
+   "source_sha256": "8f4d05923d1eafefe2ef87e3f7273d5d69293a64bdbf91c6a300e4d4e7b8507f",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "4049fd37e932b06b568212122c1f430737095589894e20e689e0ff5484d5c843",
+   "L_baseline": "18.97717158493720589536821592950782290599423833312615",
+   "L_final": "18.97629143683682724203522483336258100357489386205111",
+   "delta_L": 0.0008801481003786193,
+   "contribution": 4.7523530418525324e-05
+  },
+  {
+   "n": 344,
+   "source": "amundsk-issue819-n344/s344_amund.input.txt",
+   "source_sha256": "32cd4883edde91d300ef6b8f8cffc77972d2ad8ca1038101756f1ce8d2d233e5",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "f0e978ee16a782a9b2dbf99571442ba62e2baa4067ffdba2f271263a06c249ae",
+   "L_baseline": "18.99272780938213206669529352530942018518084863266505",
+   "L_final": "18.99256754482507202355364058299143923724182944083942",
+   "delta_L": 0.00016026455705997478,
+   "contribution": 8.640885816998888e-06
   },
   {
    "n": 372,
@@ -70,15 +109,55 @@
   },
   {
    "n": 376,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
-   "kind": "csv",
-   "transform": "verbatim",
-   "layout_sha256": "345c7449912c7cfe01ae25b4dd2800d630f39f8384773dc7bdf333b3b6b3486f",
+   "source": "amundsk-issue798-n376/s376_amund.input.txt",
+   "source_sha256": "2a495a4d7de04d4c3cef69aa85a1abeacbed9bdf6ecdf7ad619e7feabc029857",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "03c0e37dfcab75ea86d5cf05e1bc94ea03e5f78a07faae484cd691f82fc2a75b",
    "L_baseline": "19.88839348591756830746719437473531061276407192559545",
-   "L_final": "19.88787005933988801359985153528977767643707776475811",
-   "delta_L": 0.0005234265776792313,
-   "contribution": 2.6993664653744393e-05
+   "L_final": "19.88425688428066979051535474539297195470638129463328",
+   "delta_L": 0.004136601636897552,
+   "contribution": 0.0002133289407802519
+  },
+  {
+   "n": 377,
+   "source": "amundsk-issue798-n377/s377_amund.input.txt",
+   "source_sha256": "bb30bee4bca9e71fa284f524e494bd5c9d21da5db34f9b129e6f46f88ceff2c4",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "81b3fec4016730266dd9e177a634e52d764774bdc3215119f5f743b52321fd74",
+   "L_baseline": "19.90995829267725252574497880917124832720320970202739",
+   "L_final": "19.90697759254061606135380211889288023669458237172202",
+   "delta_L": 0.002980700136635761,
+   "contribution": 0.00015351386725341565
+  },
+  {
+   "n": 379,
+   "source": "amundsk-issue798-n379/s379_amund.input.txt",
+   "source_sha256": "c2701728fb2111ac100ad9348e149bb29f86633b103834c89ee9d489df807a30",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "f9f6f41adef6285e93ea70bd9c145ed1b0b2ae36522e906cc9d460a9aba791fb",
+   "L_baseline": "19.95088968152119219004752633590826799116192846884965",
+   "L_final": "19.95057911770624331469985083052466918973839766322059",
+   "delta_L": 0.00031056381494920515,
+   "contribution": 1.5952591633669365e-05
+  },
+  {
+   "n": 382,
+   "source": "amundsk-issue798-n382/s382_amund.input.txt",
+   "source_sha256": "a4c84f56251ab7f142af06afbbbd33b4cf3edf8c6ff3bc2c4072883cd22c8a24",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "1d7b76349872dc6b61c83c9d2e063767b43b2508bed918a3da989a2630400662",
+   "L_baseline": "19.98762115398450380000000000000000000000000000000000",
+   "L_final": "19.98756725704686331647400790352250444107253871496276",
+   "delta_L": 5.3896937640018905e-05,
+   "contribution": 2.757607225453721e-06
   },
   {
    "n": 405,
@@ -141,6 +220,19 @@
    "contribution": 0.0009108257869092223
   },
   {
+   "n": 458,
+   "source": "amundsk-issue798-n458/s458_amund.input.txt",
+   "source_sha256": "c004e78290e7228c8b5f6bbd83ca913a97d82bbadad10f1e7c4695983726f75e",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "f18c8e1c6459647c36631ae5ae239f0cad61a617f3aeacabd6c17d85b1e8759f",
+   "L_baseline": "21.88884275274391366150919077424168976403338019414634",
+   "L_final": "21.88871938251073148178870848542159108631484391253294",
+   "delta_L": 0.00012337023317954277,
+   "contribution": 5.764712416611352e-06
+  },
+  {
    "n": 465,
    "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
    "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
@@ -165,16 +257,30 @@
    "layout_sha256": "b4552d5373fef2d6fb523cf9b583865be78003647aa78b4278cfc0912db3ea74"
   },
   {
+   "n": 502,
+   "source": "amundsk-issue798-n502/s502_amund.input.txt",
+   "source_sha256": "04258856eb04f94a7b92eb74d73f10b313f82a77b45ce8e8ba1d3e09acff2b31",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "1666e155f4fc6eeba04c145f514096b63a616d7ad04f3c816fed6d999b423b05",
+   "L_baseline": "22.89197261801500714923132168874151083836390487117226",
+   "L_final": "22.89171560564617207266462599716431176509848183985865",
+   "delta_L": 0.00025701236883435286,
+   "contribution": 1.1471023404904524e-05
+  },
+  {
    "n": 504,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
-   "kind": "csv",
-   "transform": "verbatim",
-   "layout_sha256": "e8471b4dc1ec4fa104d8787acec29879ff1e5137337912d29d9f13945aac6990",
+   "source": "amundsk-issue798-n504/s504_amund.input.txt",
+   "source_sha256": "6447beb717807e7762c7f7c1b19bfc3e2757837aaf4355b3697f62a04fea6d5b",
+   "kind": "evand-input",
+   "transform": "angle-deg-to-rad",
+   "format": "evand-input",
+   "layout_sha256": "4a4f83f5b47ec222b447a0a7f2b337eaf72be14fa640ed48ea76c9f4b8503eb0",
    "L_baseline": "22.92224776740074385813636479511040077605795367927699",
-   "L_final": "22.92209122357618561070767907485250901018713474237248",
-   "delta_L": 0.00015654382455920768,
-   "contribution": 6.973016160902421e-06
+   "L_final": "22.92132602951824111923132169163947279525153354811833",
+   "delta_L": 0.0009217378825034928,
+   "contribution": 4.105746853260196e-05
   },
   {
    "n": 546,

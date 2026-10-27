@@ -18,6 +18,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 import os
 import sys
 from collections import defaultdict
@@ -44,9 +45,31 @@ def layout_sha256(n, rows):
     return h.hexdigest()
 
 
-def read_source_layouts(path, key, ns, eps):
+def read_source_layouts(path, key, ns, eps, fmt=None):
     """Return {n: [(sid, x_text, y_text, angle_text)]} for the requested ns."""
     out = {}
+    if fmt == 'evand-input':
+        # Evan Daniel's ``dilate_cert.py`` input: ``n side`` then ``x y angle_deg``.
+        # Centres are already dilated; angles are degrees and are converted to the
+        # radians the competition metric expects.  Coordinates keep their text.
+        with open(path, encoding='utf-8') as f:
+            lines = [line for line in f if line.strip()]
+        n_hdr, _side = lines[0].split()
+        n = int(n_hdr)
+        if n not in ns:
+            sys.exit(f'{path}: unexpected puzzle n={n}')
+        body = lines[1:]
+        if len(body) != n:
+            sys.exit(f'{path}: n={n} has {len(body)} rows, expected {n}')
+        rows = []
+        for i, line in enumerate(body):
+            parts = line.split()
+            if len(parts) != 3:
+                sys.exit(f'{path}:{i}: expected x y angle_deg, got {line!r}')
+            x, y, angle_deg = parts
+            rows.append((i, x, y, repr(math.radians(float(angle_deg)))))
+        out[n] = rows
+        return out
     if path.endswith('.npz'):
         z = np.load(path, allow_pickle=True)
         if key is None:
@@ -131,7 +154,8 @@ def main():
             sys.exit(f'{path}: sha256 {got} != pinned {donor["sha256"]}')
         ns = {e['n'] for e in entries}
         eps = entries[0].get('eps', 0.0)
-        part = read_source_layouts(path, npz_key or None, ns, eps)
+        fmt = entries[0].get('format')
+        part = read_source_layouts(path, npz_key or None, ns, eps, fmt)
         for e in entries:
             n = e['n']
             got = layout_sha256(n, part[n])

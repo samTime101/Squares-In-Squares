@@ -46,6 +46,126 @@
    "sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "license": "Other (specified in description)",
    "credit": "kmmmvs, Squares in Squares: validated portfolio (Kaggle dataset v56). The dataset description itself asks users to replace whole n-square groups, never individual rows."
+  },
+  {
+   "id": "amundsk-issue798-n334",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s334_amund.input.txt",
+   "file": "s334_amund.input.txt",
+   "sha256": "a68ea899d7093bbb996572cc65d52c774917728f324b253b4c36039957b58a85",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=334, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n343",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s343_amund.input.txt",
+   "file": "s343_amund.input.txt",
+   "sha256": "8f4d05923d1eafefe2ef87e3f7273d5d69293a64bdbf91c6a300e4d4e7b8507f",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=343, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue819-n344",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/18ada41ec384b6ff2c96f58b7ce7d1a6/raw/f916f69f0ae570935991440712a08ad930469da3/s344_amund.input.txt",
+   "file": "s344_amund.input.txt",
+   "sha256": "32cd4883edde91d300ef6b8f8cffc77972d2ad8ca1038101756f1ce8d2d233e5",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=344, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/819.",
+   "issue": "https://github.com/jlevy/squares/issues/819",
+   "gist": "amundsk/18ada41ec384b6ff2c96f58b7ce7d1a6",
+   "revision": "f916f69f0ae570935991440712a08ad930469da3"
+  },
+  {
+   "id": "amundsk-issue798-n376",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s376_amund.input.txt",
+   "file": "s376_amund.input.txt",
+   "sha256": "2a495a4d7de04d4c3cef69aa85a1abeacbed9bdf6ecdf7ad619e7feabc029857",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=376, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n377",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s377_amund.input.txt",
+   "file": "s377_amund.input.txt",
+   "sha256": "bb30bee4bca9e71fa284f524e494bd5c9d21da5db34f9b129e6f46f88ceff2c4",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=377, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n379",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s379_amund.input.txt",
+   "file": "s379_amund.input.txt",
+   "sha256": "c2701728fb2111ac100ad9348e149bb29f86633b103834c89ee9d489df807a30",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=379, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n382",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s382_amund.input.txt",
+   "file": "s382_amund.input.txt",
+   "sha256": "a4c84f56251ab7f142af06afbbbd33b4cf3edf8c6ff3bc2c4072883cd22c8a24",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=382, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n458",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s458_amund.input.txt",
+   "file": "s458_amund.input.txt",
+   "sha256": "c004e78290e7228c8b5f6bbd83ca913a97d82bbadad10f1e7c4695983726f75e",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=458, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n502",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s502_amund.input.txt",
+   "file": "s502_amund.input.txt",
+   "sha256": "04258856eb04f94a7b92eb74d73f10b313f82a77b45ce8e8ba1d3e09acff2b31",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=502, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
+  },
+  {
+   "id": "amundsk-issue798-n504",
+   "kind": "url",
+   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s504_amund.input.txt",
+   "file": "s504_amund.input.txt",
+   "sha256": "6447beb717807e7762c7f7c1b19bfc3e2757837aaf4355b3697f62a04fea6d5b",
+   "license": "CC0-1.0",
+   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=504, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
+   "issue": "https://github.com/jlevy/squares/issues/798",
+   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
+   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
   }
  ]
 }

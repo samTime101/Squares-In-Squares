@@ -62,6 +62,8 @@ def main():
             url = (f"{donor['url'].replace('https://github.com/', 'https://raw.githubusercontent.com/')}"
                    f"/{donor['commit']}/{donor['file']}")
             data = download(url)
+        elif donor['kind'] == 'url':
+            data = download(donor['url'])
         else:
             sys.exit(f"unknown source kind {donor['kind']}")
         got = sha256_bytes(data)

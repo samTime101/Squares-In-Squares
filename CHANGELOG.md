@@ -4,7 +4,62 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
-## v1.1.0 — 2026-10-27 — 22.283869565640465
+## v1.2.0 — 2026-10-27 — 22.283065862347105
+
+**Gain: 0.000803703293** over v1.1.0, **0.008334892190** over the v4 baseline.
+62 whole puzzles differ from v4: 8 new replacements and 2 upgrades of puzzles
+that were already replaced. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.1.0) | 22.283869565640465 |
+| New total | 22.283065862347105 |
+| Gain this jump | 0.000803703293 |
+| Gain vs v4 baseline | 0.008334892190 |
+| Puzzles different from v4 | 62 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `1c84c3e0c81ac65881dd4b8cc22c31c9905969046dbbddc718770787418ff03a` |
+
+Trigger: a scan of all 1,897 public `.cert` files collected in
+[`jlevy/squares`](https://github.com/jlevy/squares), which surfaced Amund
+Kristiansen’s CC0 certificate packets for issues
+[#798](https://github.com/jlevy/squares/issues/798) and
+[#819](https://github.com/jlevy/squares/issues/819). Ten input packings beat the
+v1.1 layouts under the official metric, by `5.4e-5` to `6.2e-3` in `L`. The
+input files are binary64 centres already dilated by `1e-12`, with angles in
+degrees; the merge copies the centre text verbatim and writes
+`repr(math.radians(angle_deg))` for the metric’s radian convention.
+
+<details open>
+<summary>The 10 replacements, ranked by contribution</summary>
+
+| n | ΔL vs v1.1 | contribution | note |
+|---:|---:|---:|---|
+| 334 | 0.006170950 | 0.000337659 | new replacement |
+| 376 | 0.003613175 | 0.000186335 | upgraded layout |
+| 377 | 0.002980700 | 0.000153514 | new replacement |
+| 343 | 0.000880148 | 0.000047524 | new replacement |
+| 504 | 0.000765194 | 0.000034084 | upgraded layout |
+| 379 | 0.000310564 | 0.000015953 | new replacement |
+| 502 | 0.000257012 | 0.000011471 | new replacement |
+| 344 | 0.000160265 | 0.000008641 | new replacement |
+| 458 | 0.000123370 | 0.000005765 | new replacement |
+| 382 | 0.000053897 | 0.000002758 | new replacement |
+
+</details>
+
+Source mix of the 62 replacements: 40 from `best_current.csv` (dataset v16),
+11 from `kmmmvs` v56, 1 from `chaydavs` (MIT), and 10 from Amund Kristiansen’s
+CC0 packings.
+
+Validation: structure OK; official total `22.283065862347105`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 13 public donors.
+
+Commit: `feat(merge): 10 amundsk layouts; official 22.2830658623, 0 rejected`.
+
+## v1.1.0 — 2026-10-27 — 22.283869565640465 (superseded by v1.2.0)
 
 **Gain: 0.000146398555** over v1.0.0, **0.007531188897** over the v4 baseline.
 54 whole puzzles differ from v4 (`n = 501` is new, 10 existing replacements were

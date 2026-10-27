@@ -11,7 +11,7 @@ below are public. No private, leaked or other-team submission is used.
 
 ## Sources needed to reproduce the submitted file
 
-### 1. `best_current.csv` — 42 of the 54 replacements
+### 1. `best_current.csv` — 40 of the 62 replacements
 
 - Dataset: <https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit>
 - Version used: **v16** (2026-10-27)
@@ -24,7 +24,7 @@ below are public. No private, leaked or other-team submission is used.
   seshurajup, prvsiyan, lightningv08, malyshevdanil** and others.
 - We copy the decimal coordinate text verbatim; we do not relicense it.
 
-### 2. `submission.csv` — 11 of the 54 replacements
+### 2. `submission.csv` — 11 of the 62 replacements
 
 - Dataset: <https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings>
 - Version used: **v56** (2026-10-27 05:57)
@@ -45,7 +45,26 @@ below are public. No private, leaked or other-team submission is used.
 - License: **MIT**
 - Credit: chaydavs, *squares-in-squares* (GitHub).
 
-### 4. Baseline `data/baseline_v4.csv.gz` — 946 of the 1,000 puzzles
+### 4. Amund Kristiansen’s input packings — 10 of the 62 replacements
+
+- Packets: [jlevy/squares issue #798](https://github.com/jlevy/squares/issues/798)
+  and [issue #819](https://github.com/jlevy/squares/issues/819), retained from
+  the gists `amundsk/e4df936fb09c68446598d4c8309d0166` (revision
+  `c9be7b70e2220c2eccb2c5ea746094bc85dda405`) and
+  `amundsk/18ada41ec384b6ff2c96f58b7ce7d1a6` (revision
+  `f916f69f0ae570935991440712a08ad930469da3`).
+- Files: `s{N}_amund.input.txt` for `n = 334, 343, 344, 376, 377, 379, 382,
+  458, 502, 504`; URLs and per-file sha256 are pinned in
+  `manifests/sources.json`.
+- License: **CC0 1.0**. The author dedicated every certificate, input packing
+  and README in both gists to the public domain.
+- Credit: **Amund Kristiansen (GitHub @amundsk)**, whose packet READMEs also
+  credit Claude/Anthropic and Evan Daniel’s open-source search engine.
+- Format: the first line is `n side`, then one `x y angle_deg` triple per
+  square; centres are binary64 values already dilated by `1e-12`. We copy the
+  centre text verbatim and convert the degrees to radians once, in decimal.
+
+### 5. Baseline `data/baseline_v4.csv.gz` — 938 of the 1,000 puzzles
 
 - A public-input merge assembled before this repository, leaderboard-confirmed
   at `22.291400754537293`.
@@ -73,7 +92,7 @@ the baseline exactly.
 ## Search-space sources (credited, not required to rebuild the result)
 
 These were scanned while building `manifests/pool.json`. They are **not**
-redistributed here unless a chosen layout is one of the 53 rows in
+redistributed here unless a chosen layout is one of the 62 rows in
 `data/selected_layouts.csv.gz`.
 
 ### Kaggle datasets
@@ -101,15 +120,16 @@ redistributed here unless a chosen layout is one of the 53 rows in
 - <https://github.com/chaydavs/squares-in-squares> — **MIT**, result-critical
   donor (`portfolio_v2lp.npz`).
 - <https://github.com/bestbryant/claude_code_squaresinsquares> — per-puzzle
-  `.npy` solutions (scanned; not used in the final 53).
+  `.npy` solutions (scanned; not used in the final 62).
 - <https://github.com/sosudo/squares_in_squares> — public solver outputs
   (scanned).
 - <https://github.com/jlevy/squares> — **MIT for code, CC BY 4.0 for data and
   docs**, attributed as “Joshua Levy, the squares project
-  (https://github.com/jlevy/squares)”. Used during exploration (exact witness
-  files `packing/witnesses/known-best/n-*.yaml`); not part of the final 53.
-  Third-party material inside it (notably David Ellsworth’s catalogue in
-  `vendor/evand-regularize/`) remains under its owner’s terms.
+  (https://github.com/jlevy/squares)”. Result-critical donor for the Amund
+  Kristiansen packets in section 4; also used during exploration (exact witness
+  files `packing/witnesses/known-best/n-*.yaml`). Third-party material inside
+  it (notably David Ellsworth’s catalogue in `vendor/evand-regularize/`)
+  remains under its owner’s terms.
 - <https://github.com/tiagocabo/kaggle-squares-in-squares> — public mirror of the
   official metric used for verification.
 
@@ -122,14 +142,15 @@ stale and polluted by the overlap/angle exploit; see `CHANGELOG.md`.
 ## Attribution text
 
 If you reuse `data/selected_layouts.csv.gz` or
-`data/submission_22.284015964.csv.gz`, please credit at least:
+`data/submission_22.283065862.csv.gz`, please credit at least:
 
 > Layouts selected from public packings by alexchilton’s *Squares 101* starter
 > kit (dataset v16), which credits kmmmvs, aqibrazadev, kirilltym, avazaku,
 > seshurajup, prvsiyan, lightningv08, malyshevdanil and others; eleven layouts
 > from kmmmvs’s *validated portfolio* (dataset v56); one layout from
-> chaydavs/squares-in-squares (MIT); baseline from the public squares-in-squares
-> community. Official metric v17 by Kaggle.
+> chaydavs/squares-in-squares (MIT); ten input packings by Amund Kristiansen
+> (CC0, via jlevy/squares issues #798 and #819); baseline from the public
+> squares-in-squares community. Official metric v17 by Kaggle.
 
 If an upstream author asks for a layout to be removed, replace that puzzle from
 `manifests/selections.json` and re-run `make verify`.

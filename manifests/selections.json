@@ -2,10 +2,10 @@
  "format_version": 1,
  "min_gain": 1e-06,
  "baseline_total": 22.291400754537293,
- "final_total": 22.284015964195525,
- "gain": 0.007384790341768196,
- "n_replaced": 53,
- "expected_final_sha256": "5e3927e27c55a945b575e5512b90fca57e9b5e1115077d0f37734492b5cb158a",
+ "final_total": 22.283869565640465,
+ "gain": 0.007531188896825428,
+ "n_replaced": 54,
+ "expected_final_sha256": "e864cf4ad4858fefe9305341497b9c704cb1e6dba3cefe4ce9623bd73aeb82da",
  "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from the source CSV; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps.",
  "replaced": [
   {
@@ -82,15 +82,15 @@
   },
   {
    "n": 405,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "d26198bc24abd572b2dbafe9e8da7898f7e4c568cd4495c85448552d9c00d2e0",
+   "layout_sha256": "19040a8fb6bb4e34de0f387ef89e57ff21286314df0200fd99e9ab074ce27e77",
    "L_baseline": "20.64216840744396800000000000000000000000000000000000",
-   "L_final": "20.63854399007005970000000000000000000000000000000000",
-   "delta_L": 0.0036244173739099494,
-   "contribution": 0.0001800987472643093
+   "L_final": "20.63853358777131970000000000000000000000000000000000",
+   "delta_L": 0.003634819672647893,
+   "contribution": 0.00018061564164431604
   },
   {
    "n": 412,
@@ -106,15 +106,15 @@
   },
   {
    "n": 446,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "bf3df361e296d238f91fe5292ec3a16ef66c3f9ab56eeb3108115cb0c9a659f7",
+   "layout_sha256": "8a695c7f3d7cab14a4b04a6b4d6266baaecad4127ea4226d5fbc969f0756227d",
    "L_baseline": "21.64216940744397000000000000000000000000000000000000",
-   "L_final": "21.63854399007106370000000000000000000000000000000000",
-   "delta_L": 0.0036254173729055594,
-   "contribution": 0.00017166848806113508
+   "L_final": "21.63853358777232070000000000000000000000000000000000",
+   "delta_L": 0.003635819671647056,
+   "contribution": 0.00017216105118246248
   },
   {
    "n": 453,
@@ -151,6 +151,18 @@
    "L_final": "21.99354256568693919714366107758325248001167318611576",
    "delta_L": 0.00022515830952229976,
    "contribution": 1.0441466582909748e-05
+  },
+  {
+   "n": 501,
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
+   "kind": "csv",
+   "transform": "verbatim",
+   "L_baseline": "22.86654252705822057266462599716431176509848183985865",
+   "L_final": "22.86375890540774926923132169147432048023911791919400",
+   "delta_L": 0.002783621650472412,
+   "contribution": 0.00012436304375758984,
+   "layout_sha256": "b4552d5373fef2d6fb523cf9b583865be78003647aa78b4278cfc0912db3ea74"
   },
   {
    "n": 504,
@@ -190,15 +202,15 @@
   },
   {
    "n": 582,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "3775acc25fba8535d4a800c5b72f94be5bc7bd0a9a51412fcb0e91bfb4c8848a",
+   "layout_sha256": "749150884008a0be549c018e9d0981b2d6cb0efa76d9be7ce4c3d55a1fd10ba1",
    "L_baseline": "24.64217240744397000000000000000000000000000000000000",
-   "L_final": "24.63854399007405990000000000000000000000000000000000",
-   "delta_L": 0.003628417369910153,
-   "contribution": 0.00015040273889273403
+   "L_final": "24.63853358777531990000000000000000000000000000000000",
+   "delta_L": 0.0036388196686480967,
+   "contribution": 0.00015083392804807807
   },
   {
    "n": 598,
@@ -358,15 +370,15 @@
   },
   {
    "n": 736,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "ea455504894010985da887f25ae55abbaacfd301a77e338475aae2b6b52298c1",
+   "layout_sha256": "eb6ff81836dec103b03a654f74fbcd9249422fa584c67dcd2b2cef90f20f135f",
    "L_baseline": "27.65254326409735382736426925088143791578350784311796",
-   "L_final": "27.65113682555833930000000000000000000000000000000000",
-   "delta_L": 0.001406438539014232,
-   "contribution": 5.184201235097349e-05
+   "L_final": "27.65087670162728630000000000000000000000000000000000",
+   "delta_L": 0.0016665624700671344,
+   "contribution": 6.143030766025888e-05
   },
   {
    "n": 737,
@@ -430,27 +442,27 @@
   },
   {
    "n": 791,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "a6f6803c17d7b2d8ddbc4dd0becb561726183723079a8c81f4f320540f1dc8a4",
+   "layout_sha256": "de5cb0a5dc4db0f6df77ba5c53ed2e1a66da728e0c20abbf4717bf1090dec38c",
    "L_baseline": "28.64213562379181377738825321551824507599488263150241",
-   "L_final": "28.63854399007806010000000000000000000000000000000000",
-   "delta_L": 0.0035916337137535947,
-   "contribution": 0.00012770379332283365
+   "L_final": "28.63853358777932010000000000000000000000000000000000",
+   "delta_L": 0.0036020360124915385,
+   "contribution": 0.00012807365648650365
   },
   {
    "n": 792,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "22087221b61ac203004e5f895a8b71c7b933cbf4d75fbd5e7fcda2cec8b8cdcc",
+   "layout_sha256": "d5ea3d237a71c4978972467b78dbc8ab57b05f54b878ef9f92962f28d6cf22e3",
    "L_baseline": "28.65321404068659200000000000000000000000000000000000",
-   "L_final": "28.65113682555933720000000000000000000000000000000000",
-   "delta_L": 0.0020772151272545614,
-   "contribution": 7.381062552589717e-05
+   "L_final": "28.65087670162828720000000000000000000000000000000000",
+   "delta_L": 0.002337339058303911,
+   "contribution": 8.305372693272363e-05
   },
   {
    "n": 794,
@@ -502,39 +514,39 @@
   },
   {
    "n": 848,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "7fb6b97d3212659eee7951891893e73c275fc53231a82b4f9e4040599ca38a64",
+   "layout_sha256": "b067cf4555329554f953454f377a900d814fdd2cd0877d0bdb448a06b766311d",
    "L_baseline": "29.64213562375959310000000000000000000000000000000000",
-   "L_final": "29.63854399007906400000000000000000000000000000000000",
-   "delta_L": 0.0035916336805286164,
-   "contribution": 0.0001233372069636291
+   "L_final": "29.63853358778032100000000000000000000000000000000000",
+   "delta_L": 0.0036020359792736656,
+   "contribution": 0.00012369442336912476
   },
   {
    "n": 849,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "02a1eb38141b6990267a697750d55581a1071a528c81ea1d7274b51ff59a9256",
+   "layout_sha256": "dcce1c875555291a879d3bd447fa8804d26dca10461db6c92cd2a9d14999a8ed",
    "L_baseline": "29.64213562375959310000000000000000000000000000000000",
-   "L_final": "29.63854399007906400000000000000000000000000000000000",
-   "delta_L": 0.0035916336805286164,
-   "contribution": 0.00012326454880889123
+   "L_final": "29.63853358778032100000000000000000000000000000000000",
+   "delta_L": 0.0036020359792736656,
+   "contribution": 0.00012362155477760545
   },
   {
    "n": 908,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "d49e0b378cf4a758658af56035afc312f349bb140ab4316f98cb8b05e5bdf777",
+   "layout_sha256": "44be422007d8f0cf200be994611caab696890003acb8e6e56cc7744d108bf0fd",
    "L_baseline": "30.64213562376059410000000000000000000000000000000000",
-   "L_final": "30.63854399008006420000000000000000000000000000000000",
-   "delta_L": 0.003591633680532169,
-   "contribution": 0.00011919255002484035
+   "L_final": "30.63853358778132320000000000000000000000000000000000",
+   "delta_L": 0.003602035979270113,
+   "contribution": 0.00011953776243317037
   },
   {
    "n": 915,
@@ -599,15 +611,15 @@
   },
   {
    "n": 969,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "kmmmvs/squares-in-squares-best-packings/submission.csv",
+   "source_sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "c549e1dec204034dc30e54cc91413c79f42a8e2f207c350e78524a90ae185ea0",
+   "layout_sha256": "70684012c95b6af52814356a07a03e2e95c6702a49bce00385fe1795c60e49ca",
    "L_baseline": "31.64213562376159110000000000000000000000000000000000",
-   "L_final": "31.63854399008106110000000000000000000000000000000000",
-   "delta_L": 0.0035916336805286164,
-   "contribution": 0.00011537989701324013
+   "L_final": "31.63853358778232110000000000000000000000000000000000",
+   "delta_L": 0.003602035979270113,
+   "contribution": 0.00011571406699388197
   },
   {
    "n": 976,

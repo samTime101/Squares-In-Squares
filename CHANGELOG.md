@@ -4,7 +4,57 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
-## v1.0.0 — 2026-10-27 — 22.284015964195525
+## v1.1.0 — 2026-10-27 — 22.283869565640465
+
+**Gain: 0.000146398555** over v1.0.0, **0.007531188897** over the v4 baseline.
+54 whole puzzles differ from v4 (`n = 501` is new, 10 existing replacements were
+upgraded); 946 unchanged. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.0.0) | 22.284015964195525 |
+| New total | 22.283869565640465 |
+| Gain this jump | 0.000146398555 |
+| Gain vs v4 baseline | 0.007531188897 |
+| Puzzles different from v4 | 54 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `e864cf4ad4858fefe9305341497b9c704cb1e6dba3cefe4ce9623bd73aeb82da` |
+
+Trigger: `kmmmvs/squares-in-squares-best-packings` was refreshed to **v56**
+(2026-10-27 05:57, sha256
+`6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71`). Eleven
+puzzles beat the v1.0 layouts by more than `1e-6` under the official metric;
+ten of them were already replaced in v1.0, so only their layouts changed, while
+`n = 501` was newly added. All eleven come from the refreshed `kmmmvs` v56
+portfolio.
+
+<details open>
+<summary>The 11 upgraded/added puzzles, ranked by contribution</summary>
+
+| n | ΔL vs v4 | contribution | note |
+|---:|---:|---:|---|
+| 405 | 0.003634820 | 0.000180616 | upgraded layout |
+| 446 | 0.003635820 | 0.000172161 | upgraded layout |
+| 582 | 0.003638820 | 0.000150834 | upgraded layout |
+| 791 | 0.003602036 | 0.000128074 | upgraded layout |
+| 501 | 0.002783622 | 0.000124363 | **new** replacement |
+| 848 | 0.003602036 | 0.000123694 | upgraded layout |
+| 849 | 0.003602036 | 0.000123622 | upgraded layout |
+| 908 | 0.003602036 | 0.000119538 | upgraded layout |
+| 969 | 0.003602036 | 0.000115714 | upgraded layout |
+| 792 | 0.002337339 | 0.000083054 | upgraded layout |
+| 736 | 0.001666562 | 0.000061430 | upgraded layout |
+
+</details>
+
+Validation: structure OK; official total `22.283869565640465`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all three public donors.
+
+Commit: `feat(merge): upgrade 11 puzzles from kmmmvs v56; official 22.2838695656`.
+
+## v1.0.0 — 2026-10-27 — 22.284015964195525 (superseded by v1.1.0)
 
 **Gain: 0.007384790342** over the v4 baseline. 53 whole puzzles replaced;
 947 unchanged. 500,500 rows; 0 rejected.
@@ -162,3 +212,4 @@ that is still worse than the per-puzzle-threshold selection in v1.0.0.
 |---|---:|---:|---|
 | v0.1.0 | 22.291400754537293 | — | public baseline, LB-confirmed |
 | v1.0.0 | 22.284015964195525 | −0.007384790342 | 53 puzzles, 0 rejected |
+| v1.1.0 | 22.283869565640465 | −0.000146398555 | +1 puzzle, 11 upgraded, 0 rejected |

@@ -1,14 +1,14 @@
-# Squares in Squares — reproducible 22.2840159642
+# Squares in Squares — reproducible 22.2838695656
 
 Reproducible pipeline and validated result for the Kaggle competition
 **“Packing N Unit Squares into the Smallest Square”** (`squares-in-squares`).
 
 | | official metric v17 |
 |---|---:|
-| **Submitted result** | **22.284015964195525** |
+| **Submitted result** | **22.283869565640465** |
 | Previous baseline (v4) | 22.291400754537293 |
-| Improvement | **0.007384790342** |
-| Puzzles replaced | 53 of 1000 |
+| Improvement | **0.007531188897** |
+| Puzzles replaced | 54 of 1000 |
 | Rows | 500,500 |
 | Rejected puzzles | **0** |
 
@@ -18,8 +18,8 @@ official metric from the submitted decimal text.
 
 The submitted file:
 
-- sha256 `5e3927e27c55a945b575e5512b90fca57e9b5e1115077d0f37734492b5cb158a`
-- committed (gzipped) as `data/submission_22.284015964.csv.gz`
+- sha256 `e864cf4ad4858fefe9305341497b9c704cb1e6dba3cefe4ce9623bd73aeb82da`
+- committed (gzipped) as `data/submission_22.283869565.csv.gz`
 - rebuilt byte-for-byte by `make reproduce`
 - re-scored against metric v17 by `make verify`, with **0 rejected** puzzles
 
@@ -38,7 +38,7 @@ Expected final lines of `make verify`:
 ```
 structure: OK (500,500 rows, 1000 puzzles, ids and decimal literals valid)
 sha256: matches the submitted file
-official total: 22.284015964195525  rejected=0
+official total: 22.283869565640465  rejected=0
 official metric: OK (exact total, per-puzzle L matches, 0 rejected)
 ```
 
@@ -47,7 +47,7 @@ To submit (this repository does not submit for you):
 ```bash
 kaggle competitions submit -c squares-in-squares \
   -f submission.csv \
-  -m "text-preserving public merge, official 22.2840159642, 0 rejected"
+  -m "text-preserving public merge, official 22.2838695656, 0 rejected"
 ```
 
 ## What the metric enforces
@@ -72,16 +72,17 @@ anything is merged.
 public sources (pinned by sha256)
         │
         ├── baseline_v4.csv ........................ 22.291400754537293
-        │       (947 puzzles kept unchanged)
+        │       (946 puzzles kept unchanged)
         │
-        └── 52 layouts from best_current.csv  (CSV text, verbatim)
-            1 layout  from portfolio_v2lp.npz (float64, 1e-12 dilation)
+        ├── 42 layouts from best_current.csv   (CSV text, verbatim)
+        ├── 11 layouts from kmmmvs v56          (CSV text, verbatim)
+        ├── 1 layout  from portfolio_v2lp.npz   (float64, 1e-12 dilation)
                     │
              manifests/selections.json  (per-puzzle L, layout sha256)
                     │
              scripts/merge_final.py      (whole-puzzle replacement)
                     │
-             submission.csv  ........... 22.284015964195525, 0 rejected
+             submission.csv  ........... 22.283869565640465, 0 rejected
 ```
 
 ### 1. Baseline
@@ -110,9 +111,11 @@ metric’s per-puzzle `L`:
 - drop any puzzle the metric rejected;
 - replace the **whole puzzle** — rows from two layouts are never spliced.
 
-53 puzzles passed. `manifests/selections.json` stores the baseline and final
-`L` text, the `1/sqrt(n)` contribution of each replacement, and a sha256 of the
-canonical layout text.
+The first pass selected 53 puzzles. A later refresh of the `kmmmvs` portfolio
+(v56) upgraded 11 of those layouts and added one new puzzle (`n = 501`), for 54
+total. `manifests/selections.json` stores the baseline and final `L` text, the
+`1/sqrt(n)` contribution of each replacement, and a sha256 of the canonical
+layout text.
 
 ### 4. Text-preserving merge
 
@@ -157,16 +160,19 @@ The gain is concentrated in a few puzzles:
 | 453 | 0.004967795 | 0.000233407 | 0.004655290 |
 | 260 | 0.003604779 | 0.000223559 | 0.004878849 |
 | 797 | 0.006223084 | 0.000220433 | 0.005099282 |
-| 405 | 0.003624417 | 0.000180099 | 0.005279381 |
+| 405 | 0.003634820 | 0.000180616 | 0.005279897 |
 
-The top 10 contribute `0.00528` of the `0.00738` total (71.5%). The full
-53-row breakdown is in `manifests/selections.json` and `CHANGELOG.md`.
+The top 10 contribute `0.005279897` of the `0.007531189` total (70.1%). The full
+54-row breakdown is in `manifests/selections.json` and `CHANGELOG.md`.
 
-Source attribution of the 53 replacements:
+Source attribution of the 54 replacements:
 
-- 52 from `best_current.csv` in
+- 42 from `best_current.csv` in
   [`alexchilton/squares-in-squares-starter-kit`](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit)
   (dataset v16, sha256 `a8812653…`), itself a credited merge of public layouts;
+- 11 from `submission.csv` in
+  [`kmmmvs/squares-in-squares-best-packings`](https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings)
+  (dataset v56, sha256 `6663fbbd…`);
 - 1 (`n = 923`) from
   [`chaydavs/squares-in-squares`](https://github.com/chaydavs/squares-in-squares)
   at commit `ddb32be` (MIT), `data/portfolio_v2lp.npz`.
@@ -181,8 +187,9 @@ LICENSE                         MIT for our code; data keeps its upstream terms
 
 data/
   baseline_v4.csv.gz            pinned input, 22.291400754537293
-  selected_layouts.csv.gz       35,755 rows: the 53 replacement puzzles
-  submission_22.284015964.csv.gz  the validated result
+  selected_layouts.csv.gz       36,256 rows: the 54 replacement puzzles
+  submission_22.283869565.csv.gz  the validated result
+  submission_22.284015964.csv.gz  previous validated result (v1.0.0)
   SHA256SUMS
 
 manifests/
@@ -211,7 +218,7 @@ scripts/
 byte-identical to the submitted file, verified by sha256.
 
 **From public sources (network).** `make from-sources` downloads the two donors
-at their pinned versions, verifies their sha256, re-extracts the 53 layouts,
+at their pinned versions, verifies their sha256, re-extracts the 54 layouts,
 checks every layout hash against `manifests/selections.json`, and confirms the
 extracted file is byte-identical to `data/selected_layouts.csv.gz`.
 
@@ -242,9 +249,9 @@ make any change fail loudly instead of silently changing the result.
 ## Limitations
 
 - This is a recombination of public layouts plus rigorous selection and
-  validation, not a new geometric construction. 947 of 1,000 puzzles are
+  validation, not a new geometric construction. 946 of 1,000 puzzles are
   unchanged from the baseline.
-- The gain is small (`0.00738`) because the public pool is mature; the remaining
+- The gain is small (`0.00753`) because the public pool is mature; the remaining
   legitimate gap to the top of the leaderboard needs new constructions, not more
   merging.
 - Some public sources used while searching are not needed for the result and are

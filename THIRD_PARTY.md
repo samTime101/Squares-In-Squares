@@ -11,7 +11,7 @@ below are public. No private, leaked or other-team submission is used.
 
 ## Sources needed to reproduce the submitted file
 
-### 1. `best_current.csv` — 52 of the 53 replacements
+### 1. `best_current.csv` — 42 of the 54 replacements
 
 - Dataset: <https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit>
 - Version used: **v16** (2026-10-27)
@@ -24,7 +24,19 @@ below are public. No private, leaked or other-team submission is used.
   seshurajup, prvsiyan, lightningv08, malyshevdanil** and others.
 - We copy the decimal coordinate text verbatim; we do not relicense it.
 
-### 2. `portfolio_v2lp.npz` — 1 replacement (`n = 923`)
+### 2. `submission.csv` — 11 of the 54 replacements
+
+- Dataset: <https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings>
+- Version used: **v56** (2026-10-27 05:57)
+- File: `submission.csv`
+- sha256: `6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71`
+- License: **Other (specified in the dataset description)**
+- Credit: **kmmmvs**, *Squares in Squares: validated portfolio*. The dataset
+  description explicitly asks users to replace whole `n`-square groups and never
+  mix individual rows; this repository follows that rule.
+- Eleven puzzles (`n = 405, 446, 501, 582, 736, 791, 792, 848, 849, 908, 969`).
+
+### 3. `portfolio_v2lp.npz` — 1 replacement (`n = 923`)
 
 - Repository: <https://github.com/chaydavs/squares-in-squares>
 - Commit: `ddb32bed3f3f1d34c2ab0067684504a4677bc509`
@@ -33,7 +45,7 @@ below are public. No private, leaked or other-team submission is used.
 - License: **MIT**
 - Credit: chaydavs, *squares-in-squares* (GitHub).
 
-### 3. Baseline `data/baseline_v4.csv.gz` — 947 of the 1,000 puzzles
+### 4. Baseline `data/baseline_v4.csv.gz` — 946 of the 1,000 puzzles
 
 - A public-input merge assembled before this repository, leaderboard-confirmed
   at `22.291400754537293`.
@@ -114,7 +126,8 @@ If you reuse `data/selected_layouts.csv.gz` or
 
 > Layouts selected from public packings by alexchilton’s *Squares 101* starter
 > kit (dataset v16), which credits kmmmvs, aqibrazadev, kirilltym, avazaku,
-> seshurajup, prvsiyan, lightningv08, malyshevdanil and others; one layout from
+> seshurajup, prvsiyan, lightningv08, malyshevdanil and others; eleven layouts
+> from kmmmvs’s *validated portfolio* (dataset v56); one layout from
 > chaydavs/squares-in-squares (MIT); baseline from the public squares-in-squares
 > community. Official metric v17 by Kaggle.
 

@@ -35,6 +35,17 @@
    "sha256": "d50f301434f4a757ad01ebcaee0c3c219408acd6c3fa124873ae7eb50bd0f383",
    "license": "MIT",
    "credit": "chaydavs, squares-in-squares (GitHub)."
+  },
+  {
+   "id": "kmmmvs/squares-in-squares-best-packings",
+   "kind": "kaggle-dataset",
+   "ref": "kmmmvs/squares-in-squares-best-packings",
+   "version": 56,
+   "url": "https://www.kaggle.com/api/v1/datasets/download/kmmmvs/squares-in-squares-best-packings?datasetVersionNumber=56",
+   "file": "submission.csv",
+   "sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
+   "license": "Other (specified in description)",
+   "credit": "kmmmvs, Squares in Squares: validated portfolio (Kaggle dataset v56). The dataset description itself asks users to replace whole n-square groups, never individual rows."
   }
  ]
 }

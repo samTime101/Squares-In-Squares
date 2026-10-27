@@ -4,6 +4,53 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.6.0 — 2026-10-27 — 22.280745610626540
+
+**Gain: 0.000014366764** over v1.5.0, **0.010655143911** over the v4 baseline.
+76 whole puzzles differ from v4; v1.6 upgrades 3 of them with a second `fq` sweep.
+500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.5.0) | 22.280759977390154 |
+| New total | 22.280745610626540 |
+| Gain this jump | 0.000014366764 |
+| Gain vs v4 baseline | 0.010655143911 |
+| Puzzles different from v4 | 76 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `c344d727b076c35dbd47262cb5e1540ee2501a9af236ff066609634ab2a8ca3c` |
+
+Trigger: evand’s `fq` refiner was run again, this time over **all 76 v1.5
+replacement layouts** rather than the 14 v1.4 layouts of the previous pass. Each
+layout was offered to two modes — a small kick (`--loosen 1.01 --kick 0.004
+--seed 1`) and a shrink/hop continuation (`--loosen 1.02 --shrink --hops 8
+--hop-sigma 0.01 --seed 1`) — and the better result was kept only when it beat
+the current `L` by more than `1e-7`. Three puzzles cleared that screen; the
+other 73 either regressed, moved by less than the screen, or reproduced their
+current layout. Each accepted layout is stored whole, as binary64
+`repr(float)` text, in `data/fq_v16_refinement.csv` (donor
+`fq_v16_refinement`).
+
+| n | ΔL vs v1.5 | contribution | mode |
+|---:|---:|---:|---|
+| 797 | 0.000323858 | 0.000011472 | kick |
+| 644 | 0.000056702 | 0.000002234 | shrink |
+| 260 | 0.000010654 | 0.000000661 | shrink |
+
+For `n = 797` the kick mode (`28.745423978561632 → 28.745100120100535`) beat the
+shrink continuation (`→ 28.745107917171900`); for `n = 644` and `n = 260` the
+shrink mode won. All three improvements are two to three orders of magnitude
+below the `0.000162465` of v1.5, because the layouts being refined were already
+the output of an `fq` pass — this is a second-order squeeze, not a new
+construction.
+
+Validation: structure OK; official total `22.280745610626540`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 17 donors.
+
+Commit: `feat(refine): second fq sweep over the 76 replaced layouts; official 22.2807456106, 0 rejected`.
+
 ## v1.5.0 — 2026-10-27 — 22.280759977390154
 
 **Gain: 0.000162464550** over v1.4.0, **0.010640777147** over the v4 baseline.

@@ -2,11 +2,11 @@
  "format_version": 1,
  "min_gain": 1e-09,
  "baseline_total": 22.291400754537293,
- "final_total": 22.280759977390154,
- "gain": 0.01064077714713818,
+ "final_total": 22.28074561062654,
+ "gain": 0.010655143910753395,
  "n_replaced": 76,
- "expected_final_sha256": "cd2853e202dba7832b4bfc490641d84cc80108b239e07025154f7aae7fa08a81",
- "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5 adds fq kick/shrink refinement of 12 of those layouts, stored whole in data/fq_v15_refinement.csv.",
+ "expected_final_sha256": "c344d727b076c35dbd47262cb5e1540ee2501a9af236ff066609634ab2a8ca3c",
+ "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5 added fq kick/shrink refinement of 12 of those layouts; v1.6 re-ran fq over all 76 replaced layouts and kept three further improvements, stored whole in data/fq_v16_refinement.csv.",
  "replaced": [
   {
    "n": 232,
@@ -22,15 +22,15 @@
   },
   {
    "n": 260,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "fq_v16_refinement/selected.csv",
+   "source_sha256": "a202cdb8030dd10d4a1693ed6b0e136cec81eb4b430f21cdbd7af7eae5a50962",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "ceee55029aad6c93a402b173ab814d3d622c345271cdb77de5f33ce50a1a2934",
+   "layout_sha256": "5deca00139a67f902637926862da59432db8b586a87fec0a461b285a7bc7bcaa",
    "L_baseline": "16.64214876529520509999999999998568404496342634393651",
-   "L_final": "16.63854398605142399038424890150822787423780651863904",
-   "delta_L": 0.0036047792437798876,
-   "contribution": 0.00022355891837746297
+   "L_final": "16.63853333226532697942883092559268921591662727666969",
+   "delta_L": 0.0036154330298785453,
+   "contribution": 0.00022421963814302158
   },
   {
    "n": 334,
@@ -416,15 +416,15 @@
   },
   {
    "n": 644,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "fq_v16_refinement/selected.csv",
+   "source_sha256": "a202cdb8030dd10d4a1693ed6b0e136cec81eb4b430f21cdbd7af7eae5a50962",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "f9e0abe1ae7a8a409fe3ad5d3d6cf4fdc4a2e2eff28e975cf093abba6b5d69f6",
+   "layout_sha256": "50366b1f819c2329f3c3643016506d634ff6306d14c64b7e25bbf6edcd454116",
    "L_baseline": "25.86117895582064938923132169156801971335630839929188",
-   "L_final": "25.85717250206936220000000000000000000000000000000000",
-   "delta_L": 0.004006453751287609,
-   "contribution": 0.0001578763946752723
+   "L_final": "25.85711579964349566504827994482745695480529542250271",
+   "delta_L": 0.00406315617715336,
+   "contribution": 0.00016011078326946227
   },
   {
    "n": 646,
@@ -680,15 +680,15 @@
   },
   {
    "n": 797,
-   "source": "alexchilton_squares-in-squares-starter-kit/best_current.csv",
-   "source_sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "source": "fq_v16_refinement/selected.csv",
+   "source_sha256": "a202cdb8030dd10d4a1693ed6b0e136cec81eb4b430f21cdbd7af7eae5a50962",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "04a3d7351f7ac9a24c2edc505d05ca3baa7898ebe0b0e50a2b62476795caa741",
+   "layout_sha256": "b1821693957e7e9ee27f1258b44729520ba746fd6ff62b21902cbb1eddc76273",
    "L_baseline": "28.75164706231370100000000000000000000000000000000000",
-   "L_final": "28.74542397856163267285586628617455235090592341145309",
-   "delta_L": 0.006223083752068703,
-   "contribution": 0.00022043293601200486
+   "L_final": "28.74510012010053303847090493662529847541418622251859",
+   "delta_L": 0.006546942213166318,
+   "contribution": 0.00023190459126786503
   },
   {
    "n": 798,

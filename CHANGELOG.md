@@ -4,6 +4,53 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.5.0 — 2026-10-27 — 22.280759977390154
+
+**Gain: 0.000162464550** over v1.4.0, **0.010640777147** over the v4 baseline.
+76 whole puzzles differ from v4; v1.5 upgrades 12 of them with `fq` refinement.
+500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.4.0) | 22.280922441940465 |
+| New total | 22.280759977390154 |
+| Gain this jump | 0.000162464550 |
+| Gain vs v4 baseline | 0.010640777147 |
+| Puzzles different from v4 | 76 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `cd2853e202dba7832b4bfc490641d84cc80108b239e07025154f7aae7fa08a81` |
+
+Trigger: evand’s `fq` smooth-quench refiner (Rust, MIT) was run on all 14 v1.4
+layouts in two modes — a small kick (`--loosen 1.01 --kick 0.004 --seed 1`) and
+a shrink/hop continuation (`--loosen 1.02 --shrink --hops 8 --hop-sigma 0.01
+--seed 1`). The better mode per puzzle improved 12 layouts by `3.7e-6` to
+`1.1e-3` in `L`. `n = 411` and `n = 590` moved by only `5.0e-9` and `4.0e-9`
+and were discarded. Each accepted layout is stored whole, as binary64
+`repr(float)` text, in `data/fq_v15_refinement.csv` (donor
+`fq_v15_refinement`).
+
+| n | ΔL vs v1.4 | contribution | mode |
+|---:|---:|---:|---|
+| 737 | 0.001061407 | 0.000039097 | shrink |
+| 704 | 0.000850870 | 0.000032068 | shrink |
+| 792 | 0.000827660 | 0.000029410 | shrink |
+| 683 | 0.000617491 | 0.000023628 | shrink |
+| 736 | 0.000511041 | 0.000018837 | shrink |
+| 416 | 0.000232492 | 0.000011399 | shrink |
+| 638 | 0.000080044 | 0.000003169 | shrink |
+| 703 | 0.000058900 | 0.000002221 | kick |
+| 598 | 0.000051691 | 0.000002114 | kick |
+| 928 | 0.000007351 | 0.000000241 | shrink |
+| 977 | 0.000004936 | 0.000000158 | shrink |
+| 915 | 0.000003690 | 0.000000122 | shrink |
+
+Validation: structure OK; official total `22.280759977390154`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 16 donors.
+
+Commit: `feat(refine): fq kick/shrink on v1.4 layouts; official 22.2807599774, 0 rejected`.
+
 ## v1.4.0 — 2026-10-27 — 22.280922441940465
 
 **Gain: 0.002070028828** over v1.3.0, **0.010478312597** over the v4 baseline.

@@ -1,15 +1,15 @@
-# Squares in Squares — reproducible 22.2809224419
+# Squares in Squares — reproducible 22.2807599774
 
 Reproducible pipeline and validated result for the Kaggle competition
 **“Packing N Unit Squares into the Smallest Square”** (`squares-in-squares`).
 
 | | official metric v17 |
 |---|---:|
-| **Submitted result** | **22.280922441940465** |
-| Previous result (v1.3.0) | 22.282992470768228 |
+| **Submitted result** | **22.280759977390154** |
+| Previous result (v1.4.0) | 22.280922441940465 |
 | Previous baseline (v4) | 22.291400754537293 |
-| Improvement vs v1.3 | **0.002070028828** |
-| Improvement vs v4 | **0.010478312597** |
+| Improvement vs v1.4 | **0.000162464550** |
+| Improvement vs v4 | **0.010640777147** |
 | Puzzles replaced | 76 of 1000 |
 | Rows | 500,500 |
 | Rejected puzzles | **0** |
@@ -20,8 +20,8 @@ official metric from the submitted decimal text.
 
 The submitted file:
 
-- sha256 `73c656200c61806b875d7e16d4502052418e871a43281d0466f1a6fc5820b6f0`
-- committed (gzipped) as `data/submission_22.280922442.csv.gz`
+- sha256 `cd2853e202dba7832b4bfc490641d84cc80108b239e07025154f7aae7fa08a81`
+- committed (gzipped) as `data/submission_22.280759977.csv.gz`
 - rebuilt byte-for-byte by `make reproduce`
 - re-scored against metric v17 by `make verify`, with **0 rejected** puzzles
 
@@ -40,7 +40,7 @@ Expected final lines of `make verify`:
 ```
 structure: OK (500,500 rows, 1000 puzzles, ids and decimal literals valid)
 sha256: matches the submitted file
-official total: 22.280922441940465  rejected=0
+official total: 22.280759977390154  rejected=0
 official metric: OK (exact total, per-puzzle L matches, 0 rejected)
 ```
 
@@ -49,7 +49,7 @@ To submit (this repository does not submit for you):
 ```bash
 kaggle competitions submit -c squares-in-squares \
   -f submission.csv \
-  -m "public v59/v17 refresh, official 22.2809224419, 0 rejected"
+  -m "public v59/v17 + fq refinement, official 22.2807599774, 0 rejected"
 ```
 
 ## What the metric enforces
@@ -83,12 +83,13 @@ public sources (pinned by sha256)
         ├── 9 layouts refined with fq           (binary64 text, whole puzzles)
         ├── 14 layouts from kmmmvs v59 + alexchilton v17
         │                                       (CSV text, verbatim, v1.4)
+        ├── 12 layouts refined with fq from v1.4 (binary64 text, whole puzzles, v1.5)
         │
              manifests/selections.json  (per-puzzle L, layout sha256)
                     │
              scripts/merge_final.py      (whole-puzzle replacement)
                     │
-             submission.csv  ........... 22.280922441940465, 0 rejected
+             submission.csv  ........... 22.280759977390154, 0 rejected
 ```
 
 ### 1. Baseline
@@ -104,7 +105,7 @@ result does not depend on live third-party files.
 layout’s bounding side in float64 and keeps the 40 best layouts per puzzle.
 `manifests/pool.json` records that search index: 39,721 ranked entries across
 1,000 puzzles. It is provenance for *where the candidates came from*; only the
-15 donors named in `manifests/selections.json` are needed to reproduce the
+16 donors named in `manifests/selections.json` are needed to reproduce the
 submitted file.
 
 ### 3. Selection with the official metric
@@ -127,6 +128,9 @@ replacement, for 70 total. v1.4 then scanned the newer public portfolios
 Mishapolk, Couzo and Joost de Winter. The 14 CSV layouts that won were merged
 whole; the certificate layouts added no improvement above the `1e-7` screen
 once their half-angle column `t = tan(theta/2)` was converted correctly.
+Finally, v1.5 ran evand’s `fq` kick and shrink/hop refiners on the 14 v1.4
+layouts and kept the better of the two modes for 12 of them; the other two
+(`n = 411, 590`) moved by only `~5e-9` and were discarded.
 `manifests/selections.json` stores the baseline and final `L` text, the
 `1/sqrt(n)` contribution of each replacement, and a sha256 of the canonical
 layout text.
@@ -171,14 +175,14 @@ The gain is concentrated in a few puzzles:
 | 373 | 0.019366643 | 0.001002767 | 0.002050694 |
 | 412 | 0.019180216 | 0.000944941 | 0.002995635 |
 | 454 | 0.019407216 | 0.000910826 | 0.003906461 |
-| 683 | 0.013774643 | 0.000527072 | 0.004433533 |
-| 737 | 0.013332017 | 0.000491091 | 0.004924624 |
-| 792 | 0.013548307 | 0.000481418 | 0.005406042 |
-| 736 | 0.013043492 | 0.000480790 | 0.005886832 |
-| 334 | 0.006170950 | 0.000337659 | 0.006224491 |
-| 915 | 0.007948564 | 0.000262771 | 0.006487263 |
+| 683 | 0.014392134 | 0.000550700 | 0.004457161 |
+| 737 | 0.014393424 | 0.000530189 | 0.004987349 |
+| 792 | 0.014375968 | 0.000510828 | 0.005498177 |
+| 736 | 0.013554534 | 0.000499627 | 0.005997804 |
+| 334 | 0.006170950 | 0.000337659 | 0.006335463 |
+| 915 | 0.007952254 | 0.000262893 | 0.006598357 |
 
-The top 10 contribute `0.006487263` of the `0.010478313` total (61.9%). The full
+The top 10 contribute `0.006598357` of the `0.010640777` total (62.0%). The full
 76-row breakdown is in `manifests/selections.json` and `CHANGELOG.md`.
 
 Source attribution of the 76 replacements:
@@ -202,7 +206,14 @@ Source attribution of the 76 replacements:
   [`kmmmvs` v59](https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings)
   (9 layouts) and
   [`alexchilton` v17](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit)
-  (5 layouts), copied verbatim into `data/v14_public_refresh.csv`.
+  (5 layouts), copied verbatim into `data/v14_public_refresh.csv`; 12 of those
+  were then superseded in v1.5 by
+- 12 refined here in v1.5 with `fq` kick/shrink from the v1.4 layouts, stored
+  whole in `data/fq_v15_refinement.csv` (CC0).
+
+The v1.5 fq contribution is `0.002691114` of the `0.010640777` total (25.3%);
+the 12 layouts were already partly refined, so the marginal gain over v1.4 is
+`0.000162465`.
 
 ## Repository layout
 
@@ -217,7 +228,9 @@ data/
   selected_layouts.csv.gz       49,850 rows: the 76 replacement puzzles
   fq_v13_refinement.csv         refined source layouts for the 9 v1.3 puzzles
   v14_public_refresh.csv        14 layouts added in v1.4 (fresh public sources)
-  submission_22.280922442.csv.gz  the validated result (v1.4.0)
+  fq_v15_refinement.csv         12 layouts refined in v1.5 (fq kick/shrink)
+  submission_22.280759977.csv.gz  the validated result (v1.5.0)
+  submission_22.280922442.csv.gz  previous validated result (v1.4.0)
   submission_22.282992470.csv.gz  previous validated result (v1.3.0)
   submission_22.283065862.csv.gz  previous validated result (v1.2.0)
   submission_22.283869565.csv.gz  previous validated result (v1.1.0)
@@ -249,7 +262,7 @@ scripts/
 **Exact (offline, default).** `make reproduce` uses only committed data. It is
 byte-identical to the submitted file, verified by sha256.
 
-**From public sources (network).** `make from-sources` downloads all 15 donors
+**From public sources (network).** `make from-sources` downloads all 16 donors
 at their pinned versions, verifies their sha256, re-extracts the 76 layouts,
 checks every layout hash against `manifests/selections.json`, and confirms the
 extracted file is byte-identical to `data/selected_layouts.csv.gz`.
@@ -283,7 +296,7 @@ make any change fail loudly instead of silently changing the result.
 - This is a recombination of public layouts plus rigorous selection and
   validation, not a new geometric construction. 924 of 1,000 puzzles are
   unchanged from the baseline.
-- The gain is small (`0.01048`) because the public pool is mature; the remaining
+- The gain is small (`0.01064`) because the public pool is mature; the remaining
   legitimate gap to the top of the leaderboard needs new constructions, not more
   merging.
 - Some public sources used while searching are not needed for the result and are

@@ -4,6 +4,60 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.3.0 — 2026-10-27 — 22.282992470768228
+
+**Gain: 0.000073391579** over v1.2.0, **0.008408283769** over the v4 baseline.
+70 whole puzzles differ from v4: 8 new replacements and 1 upgrade of a puzzle
+that was already replaced. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.2.0) | 22.283065862347105 |
+| New total | 22.282992470768228 |
+| Gain this jump | 0.000073391579 |
+| Gain vs v4 baseline | 0.008408283769 |
+| Puzzles different from v4 | 70 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `82f7e7aefec2135dbcd4fe53a3e20cf5b2323fd3a0629e1abee84ab699d8c149` |
+
+Trigger: local refinement with evand’s
+[`square-packing`](https://github.com/evand/square-packing) `fq` smooth-quench
+solver (Rust, MIT). Two modes were run from the v1.2 layouts: a small kick
+(`--loosen 1.01 --kick 0.004`) and a shrink/hop continuation
+(`--loosen 1.02 --shrink --hops 8 --hop-sigma 0.01`). Nine layouts improved by
+`6.9e-7` to `1.3e-3` in `L`. Each refined layout is stored whole in
+`data/fq_v13_refinement.csv` (donor `fq_v13_refinement`, CC0); coordinates are
+the solver’s binary64 output written as `repr(float)`, and the official metric
+certifies them with 0 rejections.
+
+<details open>
+<summary>The 9 replacements, ranked by contribution</summary>
+
+| n | ΔL vs v1.2 | contribution | note |
+|---:|---:|---:|---|
+| 860 | 0.001302941191 | 0.000044429926 | new replacement |
+| 555 | 0.000440191280 | 0.000018685079 | new replacement |
+| 997 | 0.000246341736 | 0.000007801721 | new replacement |
+| 996 | 0.000055189234 | 0.000001748738 | upgraded layout |
+| 991 | 0.000009566208 | 0.000000303881 | new replacement |
+| 600 | 0.000003748401 | 0.000000153028 | new replacement |
+| 750 | 0.000003653234 | 0.000000133397 | new replacement |
+| 990 | 0.000003577782 | 0.000000113709 | new replacement |
+| 980 | 0.000000691835 | 0.000000022100 | new replacement |
+
+</details>
+
+Source mix of the 70 replacements: 39 from `best_current.csv` (dataset v16),
+11 from `kmmmvs` v56, 1 from `chaydavs` (MIT), 10 from Amund Kristiansen’s
+CC0 packings, and 9 refined here with `fq`.
+
+Validation: structure OK; official total `22.282992470768228`; 0 rejected;
+per-puzzle `L` matches `manifests/official_L.json`; byte-identical rebuild from
+committed data; byte-identical re-extraction from all 14 donors.
+
+Commit: `feat(refine): fq shrink/hop refinements; official 22.2829924708, 0 rejected`.
+
 ## v1.2.0 — 2026-10-27 — 22.283065862347105
 
 **Gain: 0.000803703293** over v1.1.0, **0.008334892190** over the v4 baseline.

@@ -64,6 +64,12 @@ def main():
             data = download(url)
         elif donor['kind'] == 'url':
             data = download(donor['url'])
+        elif donor['kind'] == 'repo-file':
+            src_path = os.path.join(ROOT, donor['path'])
+            if not os.path.exists(src_path):
+                sys.exit(f"missing committed source {src_path}")
+            with open(src_path, 'rb') as f:
+                data = f.read()
         else:
             sys.exit(f"unknown source kind {donor['kind']}")
         got = sha256_bytes(data)

@@ -1,0 +1,164 @@
+# Changelog
+
+All totals below are the **official competition metric v17**, run on the exact
+decimal text that would be submitted. Lower is better. A candidate only counts
+if it has **0 rejected puzzles**.
+
+## v1.0.0 — 2026-10-27 — 22.284015964195525
+
+**Gain: 0.007384790342** over the v4 baseline. 53 whole puzzles replaced;
+947 unchanged. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total | 22.291400754537293 |
+| New total | 22.284015964195525 |
+| Gain | 0.007384790342 |
+| Puzzles replaced | 53 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `5e3927e27c55a945b575e5512b90fca57e9b5e1115077d0f37734492b5cb158a` |
+
+Selection rule: replace a puzzle only when the official-metric `L` improves by
+more than `1e-6`, and never replace a puzzle the metric rejected.
+
+Sources of the 53 replacements:
+
+- `alexchilton/squares-in-squares-starter-kit`, `best_current.csv`, dataset v16,
+  sha256 `a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789`
+  — 52 puzzles, decimal text copied verbatim;
+- `chaydavs/squares-in-squares`, `data/portfolio_v2lp.npz` at commit
+  `ddb32bed3f3f1d34c2ab0067684504a4677bc509`, sha256
+  `d50f301434f4a757ad01ebcaee0c3c219408acd6c3fa124873ae7eb50bd0f383`
+  — puzzle `n = 923`, float64 layout dilated about the origin by `1e-12`.
+
+Top contributors (cumulative top 10 = `0.005279381`, 71.5% of the gain):
+
+<details open>
+<summary>All 53 replacements, ranked by contribution</summary>
+
+| n | ΔL | contribution | source |
+|---:|---:|---:|---|
+| 335 | 0.019180216 | 0.001047927 | best_current.csv |
+| 373 | 0.019366643 | 0.001002767 | best_current.csv |
+| 412 | 0.019180216 | 0.000944941 | best_current.csv |
+| 454 | 0.019407216 | 0.000910826 | best_current.csv |
+| 915 | 0.007923246 | 0.000261934 | best_current.csv |
+| 977 | 0.007923246 | 0.000253487 | best_current.csv |
+| 453 | 0.004967795 | 0.000233407 | best_current.csv |
+| 260 | 0.003604779 | 0.000223559 | best_current.csv |
+| 797 | 0.006223084 | 0.000220433 | best_current.csv |
+| 405 | 0.003624417 | 0.000180099 | best_current.csv |
+| 446 | 0.003625417 | 0.000171668 | best_current.csv |
+| 696 | 0.004336012 | 0.000164356 | best_current.csv |
+| 644 | 0.004006454 | 0.000157876 | best_current.csv |
+| 582 | 0.003628417 | 0.000150403 | best_current.csv |
+| 689 | 0.003495525 | 0.000133169 | best_current.csv |
+| 791 | 0.003591634 | 0.000127704 | best_current.csv |
+| 848 | 0.003591634 | 0.000123337 | best_current.csv |
+| 849 | 0.003591634 | 0.000123265 | best_current.csv |
+| 908 | 0.003591634 | 0.000119193 | best_current.csv |
+| 969 | 0.003591634 | 0.000115380 | best_current.csv |
+| 546 | 0.002357841 | 0.000100906 | best_current.csv |
+| 683 | 0.002244380 | 0.000085879 | best_current.csv |
+| 737 | 0.002245380 | 0.000082710 | best_current.csv |
+| 798 | 0.002143738 | 0.000075888 | best_current.csv |
+| 792 | 0.002077215 | 0.000073811 | best_current.csv |
+| 736 | 0.001406439 | 0.000051842 | best_current.csv |
+| 742 | 0.001132050 | 0.000041559 | best_current.csv |
+| 376 | 0.000523427 | 0.000026994 | best_current.csv |
+| 547 | 0.000612677 | 0.000026196 | best_current.csv |
+| 232 | 0.000396448 | 0.000026028 | best_current.csv |
+| 697 | 0.000612677 | 0.000023207 | best_current.csv |
+| 751 | 0.000612677 | 0.000022357 | best_current.csv |
+| 638 | 0.000517882 | 0.000020503 | best_current.csv |
+| 694 | 0.000455602 | 0.000017294 | best_current.csv |
+| 465 | 0.000225158 | 0.000010441 | best_current.csv |
+| 504 | 0.000156544 | 0.000006973 | best_current.csv |
+| 755 | 0.000130451 | 0.000004748 | best_current.csv |
+| 601 | 0.000081993 | 0.000003345 | best_current.csv |
+| 682 | 0.000082817 | 0.000003171 | best_current.csv |
+| 934 | 0.000081039 | 0.000002652 | best_current.csv |
+| 690 | 0.000054107 | 0.000002060 | best_current.csv |
+| 996 | 0.000059681 | 0.000001891 | best_current.csv |
+| 919 | 0.000055951 | 0.000001846 | best_current.csv |
+| 649 | 0.000028311 | 0.000001111 | best_current.csv |
+| 372 | 0.000018799 | 0.000000975 | best_current.csv |
+| 794 | 0.000027293 | 0.000000969 | best_current.csv |
+| 739 | 0.000026310 | 0.000000968 | best_current.csv |
+| 923 | 0.000028644 | 0.000000943 | portfolio_v2lp.npz |
+| 646 | 0.000015245 | 0.000000600 | best_current.csv |
+| 598 | 0.000011901 | 0.000000487 | best_current.csv |
+| 816 | 0.000011441 | 0.000000401 | best_current.csv |
+| 976 | 0.000008127 | 0.000000260 | best_current.csv |
+| 924 | 0.000001450 | 0.000000048 | best_current.csv |
+
+</details>
+
+Validation performed before accepting the file:
+
+- 500,500 rows, 1,000 puzzles, each with exactly `n` rows and `square_id = 0..n-1`;
+- all coordinates and angles are plain decimal literals;
+- official metric v17: total `22.284015964195525`, **0 rejected**;
+- per-puzzle `L` matches `manifests/official_L.json` exactly;
+- byte-identical rebuild from committed data (`make reproduce`);
+- byte-identical re-extraction from the two public sources (`make from-sources`).
+
+Commit: `feat(merge): replace 53 puzzles; official 22.2840159642, 0 rejected`.
+
+## v0.1.0 — baseline — 22.291400754537293
+
+Public-input merge used as the starting point, leaderboard-confirmed at
+`22.2914007545`. It is committed as `data/baseline_v4.csv.gz` (sha256
+`d81838f35a4aeefb30fed53e044305f963a096ac678017fb94a7e75bdc427d49`) so the
+pipeline is bit-reproducible even if upstream datasets change.
+
+At this point 947 of the final 1,000 puzzles already come from this baseline.
+The whole gain in v1.0.0 is the 53 replacements above.
+
+Commit: `chore(data): pin the v4 public baseline (22.2914007545)`.
+
+## Rejected candidates (kept as evidence)
+
+These were built during the search and are recorded so the same dead ends are
+not repeated. None of them is a valid score.
+
+### Float64 merge — apparent 22.284015910978, **rejected**
+
+Merging the same 53 layouts but round-tripping every coordinate through
+float64 (`float()` then `repr`) produced a file that looked slightly better in
+float64 (`22.284015910978`) but failed the official overlap certificate:
+`n = 5, 29, 911` were rejected in a 17-puzzle official spot check. In the
+all-puzzle variant `n = 648` was also rejected. Rejecting a puzzle costs the
+grid-ceiling penalty, so the real score was much worse than the baseline.
+
+**Lesson:** exact-contact packings must keep their source decimal text. Binary
+sources have no text and need a deliberate dilation (`1e-12` used here).
+See `README.md` → “Why the decimal text is never round-tripped through float64”.
+
+### All-puzzle text merge — 22.287597297405807, **rejected**
+
+Taking the best layout for every puzzle (not only improvements over v4) scored
+`22.287597297405807` with `n = 648` rejected. Because a rejected puzzle is
+penalised, this was a regression. Dropping the rejected puzzle leaves a merge
+that is still worse than the per-puzzle-threshold selection in v1.0.0.
+
+### Other avenues with zero gain
+
+- **Rigid rotation of layouts:** no gain. All v4 layouts already have square
+  bounding boxes, so rotating them cannot reduce the larger dimension.
+- **Monotone “drop-a-square” envelope** across the pool: no gain. The v4 pool
+  is already monotone in `n`.
+- **Per-puzzle leaderboard bests:** unusable. The public per-puzzle best table is
+  stale and polluted by the overlap/angle exploit: the best-per-puzzle sum
+  (`22.156`) is *lower* than the legitimate #2 total (`22.109`), which is
+  impossible for real packings.
+- **Remaining public pool gains:** after v1.0.0, all remaining candidate wins
+  found in the public pool were `≤ 2e-5` in total, below the noise of interest.
+
+## Score history summary
+
+| version | total | Δ | notes |
+|---|---:|---:|---|
+| v0.1.0 | 22.291400754537293 | — | public baseline, LB-confirmed |
+| v1.0.0 | 22.284015964195525 | −0.007384790342 | 53 puzzles, 0 rejected |

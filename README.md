@@ -1,0 +1,255 @@
+# Squares in Squares — reproducible 22.2840159642
+
+Reproducible pipeline and validated result for the Kaggle competition
+**“Packing N Unit Squares into the Smallest Square”** (`squares-in-squares`).
+
+| | official metric v17 |
+|---|---:|
+| **Submitted result** | **22.284015964195525** |
+| Previous baseline (v4) | 22.291400754537293 |
+| Improvement | **0.007384790342** |
+| Puzzles replaced | 53 of 1000 |
+| Rows | 500,500 |
+| Rejected puzzles | **0** |
+
+Lower is better. The score is `sum_n(L_n / sqrt(n) - 1)` over `n = 1..1000`,
+where `L_n` is the side of the smallest enclosing square measured by the
+official metric from the submitted decimal text.
+
+The submitted file:
+
+- sha256 `5e3927e27c55a945b575e5512b90fca57e9b5e1115077d0f37734492b5cb158a`
+- committed (gzipped) as `data/submission_22.284015964.csv.gz`
+- rebuilt byte-for-byte by `make reproduce`
+- re-scored against metric v17 by `make verify`, with **0 rejected** puzzles
+
+## Quick start
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+
+make reproduce   # ~2 s, rebuilds submission.csv from pinned data
+make verify      # ~90 s, structure + official metric v17
+```
+
+Expected final lines of `make verify`:
+
+```
+structure: OK (500,500 rows, 1000 puzzles, ids and decimal literals valid)
+sha256: matches the submitted file
+official total: 22.284015964195525  rejected=0
+official metric: OK (exact total, per-puzzle L matches, 0 rejected)
+```
+
+To submit (this repository does not submit for you):
+
+```bash
+kaggle competitions submit -c squares-in-squares \
+  -f submission.csv \
+  -m "text-preserving public merge, official 22.2840159642, 0 rejected"
+```
+
+## What the metric enforces
+
+For each `n`:
+
+- exactly `n` rows with `square_id = 0..n-1`;
+- `x`, `y`, `angle` as plain decimal literals, with arbitrary precision;
+- no two unit squares overlap (certified with interval arithmetic on the
+  decimal values);
+- `L` is the larger of the bounding-box width and height, measured at high
+  precision from those decimals.
+
+An invalid, missing or overlapping puzzle is scored with the grid ceiling
+`ceil(sqrt(n)) / sqrt(n) - 1`, which usually costs far more than any packing
+gain. That is why validation is done per puzzle, with the real metric, before
+anything is merged.
+
+## Pipeline
+
+```
+public sources (pinned by sha256)
+        │
+        ├── baseline_v4.csv ........................ 22.291400754537293
+        │       (947 puzzles kept unchanged)
+        │
+        └── 52 layouts from best_current.csv  (CSV text, verbatim)
+            1 layout  from portfolio_v2lp.npz (float64, 1e-12 dilation)
+                    │
+             manifests/selections.json  (per-puzzle L, layout sha256)
+                    │
+             scripts/merge_final.py      (whole-puzzle replacement)
+                    │
+             submission.csv  ........... 22.284015964195525, 0 rejected
+```
+
+### 1. Baseline
+
+`data/baseline_v4.csv.gz` is the public-input merge we started from. It was
+leaderboard-confirmed at `22.291400754537293` and is included verbatim so the
+result does not depend on live third-party files.
+
+### 2. Candidate pool
+
+`scripts/build_pool.py` scans a tree of public submissions and datasets
+(340 CSV/NPZ/NPY files in the run that produced this result), measures each
+layout’s bounding side in float64 and keeps the 40 best layouts per puzzle.
+`manifests/pool.json` records that search index: 39,721 ranked entries across
+1,000 puzzles. It is provenance for *where the candidates came from*; only the
+two donors named in `manifests/selections.json` are needed to reproduce the
+submitted file.
+
+### 3. Selection with the official metric
+
+Float64 is only a ranking heuristic. The decision is made with the official
+metric’s per-puzzle `L`:
+
+- score the baseline and each candidate layout with metric v17;
+- keep the candidate only if `L_baseline - L_candidate > 1e-6`;
+- drop any puzzle the metric rejected;
+- replace the **whole puzzle** — rows from two layouts are never spliced.
+
+53 puzzles passed. `manifests/selections.json` stores the baseline and final
+`L` text, the `1/sqrt(n)` contribution of each replacement, and a sha256 of the
+canonical layout text.
+
+### 4. Text-preserving merge
+
+`scripts/merge_final.py` copies coordinate strings character-for-character
+(CSV sources) and re-emits binary sources as 17-digit floats dilated about the
+origin by `1e-12` (about a `3e-11` gap at `L ≈ 30`). It verifies every layout
+hash and the final file sha256.
+
+### 5. Validation
+
+`scripts/verify_submission.py` checks the structural rules first, then runs
+metric v17 and requires the **exact** expected total, matching per-puzzle `L`
+text, and zero rejected puzzles.
+
+## Why the decimal text is never round-tripped through float64
+
+The metric certifies non-overlap with interval arithmetic on the submitted
+decimal strings. Many exact constructions have contacts that are exact only at
+20–50 decimal digits. Rewriting those numbers through a float64 (`float()` then
+`repr`) truncates them and can turn a certified contact into a ~`1e-15`
+overlap — and one overlap rejects the entire puzzle.
+
+This was observed, not theorised: an otherwise identical all-float64 merge was
+rejected on `n = 5, 29, 911` in an official spot check (and `n = 648` in an
+all-puzzle variant). The fix is to keep the source text verbatim, which is what
+this repository does. Binary `.npz`/`.npy` sources contain no text, so they are
+dilated by `1e-12` instead; the cost is negligible (`~1e-12 * L / sqrt(n)`), and
+it converts their float64 contacts into gaps the interval check can certify.
+
+## Result anatomy
+
+The gain is concentrated in a few puzzles:
+
+| n | ΔL | contribution `ΔL/sqrt(n)` | cumulative |
+|---:|---:|---:|---:|
+| 335 | 0.019180216 | 0.001047927 | 0.001047927 |
+| 373 | 0.019366643 | 0.001002767 | 0.002050694 |
+| 412 | 0.019180216 | 0.000944941 | 0.002995635 |
+| 454 | 0.019407216 | 0.000910826 | 0.003906461 |
+| 915 | 0.007923246 | 0.000261934 | 0.004168396 |
+| 977 | 0.007923246 | 0.000253487 | 0.004421883 |
+| 453 | 0.004967795 | 0.000233407 | 0.004655290 |
+| 260 | 0.003604779 | 0.000223559 | 0.004878849 |
+| 797 | 0.006223084 | 0.000220433 | 0.005099282 |
+| 405 | 0.003624417 | 0.000180099 | 0.005279381 |
+
+The top 10 contribute `0.00528` of the `0.00738` total (71.5%). The full
+53-row breakdown is in `manifests/selections.json` and `CHANGELOG.md`.
+
+Source attribution of the 53 replacements:
+
+- 52 from `best_current.csv` in
+  [`alexchilton/squares-in-squares-starter-kit`](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit)
+  (dataset v16, sha256 `a8812653…`), itself a credited merge of public layouts;
+- 1 (`n = 923`) from
+  [`chaydavs/squares-in-squares`](https://github.com/chaydavs/squares-in-squares)
+  at commit `ddb32be` (MIT), `data/portfolio_v2lp.npz`.
+
+## Repository layout
+
+```
+README.md                       this file
+CHANGELOG.md                    every score jump, including rejected candidates
+THIRD_PARTY.md                  source-by-source credits and licenses
+LICENSE                         MIT for our code; data keeps its upstream terms
+
+data/
+  baseline_v4.csv.gz            pinned input, 22.291400754537293
+  selected_layouts.csv.gz       35,755 rows: the 53 replacement puzzles
+  submission_22.284015964.csv.gz  the validated result
+  SHA256SUMS
+
+manifests/
+  sources.json                  pinned source URLs, versions, sha256
+  selections.json               per-puzzle replacement decisions and L text
+  official_L.json               official metric L for baseline and result
+  pool.json                     search-space index (provenance)
+
+metric/
+  metric.py                     official metric v17, verbatim
+  README.md                     source and pinned hash
+
+scripts/
+  merge_final.py                exact rebuild (default path)
+  verify_submission.py          structure + official metric checks
+  official_score.py             official metric wrapper
+  fetch_sources.py              download and hash-check the public sources
+  extract_from_sources.py       re-derive selected layouts from public sources
+  build_pool.py                 rebuild the candidate index
+  score_csvs.py                 fast float64 screen (not the official metric)
+```
+
+## Reproducibility levels
+
+**Exact (offline, default).** `make reproduce` uses only committed data. It is
+byte-identical to the submitted file, verified by sha256.
+
+**From public sources (network).** `make from-sources` downloads the two donors
+at their pinned versions, verifies their sha256, re-extracts the 53 layouts,
+checks every layout hash against `manifests/selections.json`, and confirms the
+extracted file is byte-identical to `data/selected_layouts.csv.gz`.
+
+**Search-space rebuild.** `python scripts/build_pool.py --sources sources`
+rescans a sources tree and rebuilds a candidate index. This is how new
+candidates are found; it is not needed to reproduce the submitted number.
+
+Upstream Kaggle datasets change over time. The pinned URLs and sha256 hashes
+make any change fail loudly instead of silently changing the result.
+
+## Rules and legitimacy
+
+- All inputs are public Kaggle datasets/notebooks or public GitHub repositories;
+  credits and licenses are in `THIRD_PARTY.md`.
+- No private, leaked or other-team submission is used. No competitor submission
+  is copied whole; the result is a per-puzzle selection with its own validation
+  and merge code.
+- No overlap exploit, no angle-wrapping trick, no metric special-casing. Every
+  puzzle is a genuine non-overlapping packing:
+  - 500,500 structural rows verified;
+  - interval-arithmetic non-overlap certified by the official metric;
+  - 0 rejected puzzles.
+- Only whole puzzles are replaced. Row-level splicing is what breaks certified
+  exact contacts, so it is not done.
+- Submission limits (10/day, one account, public external data only) are
+  respected; this repo never submits automatically.
+
+## Limitations
+
+- This is a recombination of public layouts plus rigorous selection and
+  validation, not a new geometric construction. 947 of 1,000 puzzles are
+  unchanged from the baseline.
+- The gain is small (`0.00738`) because the public pool is mature; the remaining
+  legitimate gap to the top of the leaderboard needs new constructions, not more
+  merging.
+- Some public sources used while searching are not needed for the result and are
+  not redistributed here. `manifests/pool.json` references them for provenance
+  only.
+
+See `CHANGELOG.md` for the full improvement history, including candidates that
+were rejected and why.

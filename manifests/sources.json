@@ -1,0 +1,40 @@
+{
+ "format_version": 1,
+ "metric": {
+  "name": "squares-in-squares official metric v17",
+  "sha256": "312458227c78f56bd5e2eec3dc5fbb8787989422bbf72ce66c3c290048e89733",
+  "source": "https://www.kaggle.com/code/metric/squares-in-squares",
+  "mirror_repo": "https://github.com/tiagocabo/kaggle-squares-in-squares",
+  "mirror_commit": "2b187d4cea4ec217825ebb0fb6adb28ab0c7ad3c",
+  "note": "Verbatim copy of metric/metric.py from the public mirror; sha256 must match."
+ },
+ "baseline": {
+  "id": "baseline/v4.csv",
+  "sha256": "d81838f35a4aeefb30fed53e044305f963a096ac678017fb94a7e75bdc427d49",
+  "official_total": 22.291400754537293,
+  "note": "Public-input merge used as the starting point; leaderboard-confirmed at 22.2914007545. Included verbatim so the pipeline is bit-reproducible."
+ },
+ "donors": [
+  {
+   "id": "alexchilton_squares-in-squares-starter-kit",
+   "kind": "kaggle-dataset",
+   "ref": "alexchilton/squares-in-squares-starter-kit",
+   "version": 16,
+   "url": "https://www.kaggle.com/api/v1/datasets/download/alexchilton/squares-in-squares-starter-kit?datasetVersionNumber=16",
+   "file": "best_current.csv",
+   "sha256": "a8812653f80c15b641659b19181e12b425f064fbce23d8b0c4d236b512e56789",
+   "license": "Other (specified in dataset description); notebook code CC0",
+   "credit": "Merge of public layouts by alexchilton, credited there to kmmmvs, aqibrazadev, kirilltym, avazaku, seshurajup, prvsiyan, lightningv08, malyshevdanil and others."
+  },
+  {
+   "id": "chaydavs_squares-in-squares",
+   "kind": "github",
+   "url": "https://github.com/chaydavs/squares-in-squares",
+   "commit": "ddb32bed3f3f1d34c2ab0067684504a4677bc509",
+   "file": "data/portfolio_v2lp.npz",
+   "sha256": "d50f301434f4a757ad01ebcaee0c3c219408acd6c3fa124873ae7eb50bd0f383",
+   "license": "MIT",
+   "credit": "chaydavs, squares-in-squares (GitHub)."
+  }
+ ]
+}

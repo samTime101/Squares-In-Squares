@@ -11,7 +11,7 @@ below are public. No private, leaked or other-team submission is used.
 
 ## Sources needed to reproduce the submitted file
 
-### 1. `best_current.csv` (v18) — 183 of the 215 replacements
+### 1. `best_current.csv` (v18) — 183 of the 216 replacements
 
 - Dataset: <https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit>
 - Version used: **v18** (2026-10-28 03:18 UTC)
@@ -32,7 +32,7 @@ below are public. No private, leaked or other-team submission is used.
   by the v1.5–v1.7 `fq` refinements and are not used.
 - We copy the decimal coordinate text verbatim; we do not relicense it.
 
-### 2. `best_current.csv` (v16) — 10 of the 215 replacements
+### 2. `best_current.csv` (v16) — 10 of the 216 replacements
 
 - Dataset and license: as in section 1.
 - Version used: **v16** (2026-10-27)
@@ -65,7 +65,7 @@ below are public. No private, leaked or other-team submission is used.
 - License: **MIT**
 - Credit: chaydavs, *squares-in-squares* (GitHub).
 
-### 5. Amund Kristiansen’s input packings — 4 of the 215 replacements
+### 5. Amund Kristiansen’s input packings — 4 of the 216 replacements
 
 - Packets: [jlevy/squares issue #798](https://github.com/jlevy/squares/issues/798)
   and [issue #819](https://github.com/jlevy/squares/issues/819), retained from
@@ -84,7 +84,7 @@ below are public. No private, leaked or other-team submission is used.
   square; centres are binary64 values already dilated by `1e-12`. We copy the
   centre text verbatim and convert the degrees to radians once, in decimal.
 
-### 6. `fq` refinements (v1.3) — 1 of the 215 replacements
+### 6. `fq` refinements (v1.3) — 1 of the 216 replacements
 
 - Solver: <https://github.com/evand/square-packing> (`search/packer/src/fq.rs`),
   **MIT**.
@@ -97,7 +97,7 @@ below are public. No private, leaked or other-team submission is used.
   `repr(float)`. Every replaced puzzle is stored whole; the official metric
   certifies the decimal text with 0 rejections.
 
-### 7. v1.4 public refresh — 2 of the 215 replacements
+### 7. v1.4 public refresh — 2 of the 216 replacements
 
 - Datasets:
   <https://www.kaggle.com/datasets/kmmmvs/squares-in-squares-best-packings>
@@ -116,7 +116,7 @@ below are public. No private, leaked or other-team submission is used.
   `n`-square groups, which this repository does.
 - We copy the decimal coordinate text verbatim; we do not relicense it.
 
-### 8. `fq` refinements (v1.5) — 1 of the 215 replacements
+### 8. `fq` refinements (v1.5) — 1 of the 216 replacements
 
 - Solver: <https://github.com/evand/square-packing> (`search/packer/src/fq.rs`),
   **MIT**.
@@ -128,7 +128,7 @@ below are public. No private, leaked or other-team submission is used.
 - Output is `repr(float)` binary64 text, one whole puzzle at a time; the
   official metric certifies the decimal text with 0 rejections.
 
-### 9. `fq` refinements (v1.6) — 2 of the 215 replacements
+### 9. `fq` refinements (v1.6) — 2 of the 216 replacements
 
 - Solver: <https://github.com/evand/square-packing> (`search/packer/src/fq.rs`),
   **MIT**.
@@ -140,7 +140,7 @@ below are public. No private, leaked or other-team submission is used.
 - Output is `repr(float)` binary64 text, one whole puzzle at a time; the
   official metric certifies the decimal text with 0 rejections.
 
-### 10. `fq` refinements (v1.7) — 12 of the 215 replacements
+### 10. `fq` refinements (v1.7) — 12 of the 216 replacements
 
 - Solver: <https://github.com/evand/square-packing> (`search/packer/src/fq.rs`),
   **MIT**.
@@ -153,7 +153,24 @@ below are public. No private, leaked or other-team submission is used.
 - Output is `repr(float)` binary64 text, one whole puzzle at a time; the
   official metric certifies the decimal text with 0 rejections.
 
-### 11. Baseline `data/baseline_v4.csv.gz` — 785 of the 1,000 puzzles
+### 11. `franciscouzo/square-packing` — 1 of the 216 replacements
+
+- Repository: <https://github.com/franciscouzo/square-packing>
+- Commit: `3a4d95c72083da3c3fd5acc4b1d0e94479c5422d` (2026-10-27 19:42 UTC)
+- File: `n130.txt`; certificate metadata `certificates/n130.json`
+- Rational side: `466915711841738962256077475351530705109199164124122993/39228601764570445403995003040207131754000000000000000`
+  (`L = 11.902430645986529`), kind `verified source certificate`
+- License: **no explicit project license file** in the repository; the packing is
+  public GitHub data and is used with attribution. The verifier it ships is MIT
+  (Evan Daniel).
+- Credit: **Francisco Couzo** (square-packing live search), refining the packing
+  of **PingYou Ltd (BuddenPing)**; earlier construction credit **Nate
+  Chaoweeraprasit (itsnaka)** and the `jlevy/squares` project.
+- Stored whole and verbatim in `data/couzo_n130.csv` (sha256
+  `4ff487eddc128eeb57c15df49d76404e22941e46477c0f5c34237c6779c80f4f`); no row
+  splicing.
+
+### 12. Baseline `data/baseline_v4.csv.gz` — 784 of the 1,000 puzzles
 
 - A public-input merge assembled before this repository, leaderboard-confirmed
   at `22.291400754537293`.
@@ -181,7 +198,7 @@ the baseline exactly.
 ## Search-space sources (credited, not required to rebuild the result)
 
 These were scanned while building `manifests/pool.json`. They are **not**
-redistributed here unless a chosen layout is one of the 215 rows in
+redistributed here unless a chosen layout is one of the 216 rows in
 `data/selected_layouts.csv.gz`.
 
 ### Kaggle datasets
@@ -215,9 +232,10 @@ redistributed here unless a chosen layout is one of the 215 rows in
 - <https://github.com/Mishapolk/square-packing-records> — **MIT**, exact
   rational certificates with `t = tan(theta/2)` (531 certificates for
   `n ≤ 1000` scanned; no layout beat the submitted packing by more than `1e-7`).
-- <https://github.com/franciscouzo/square-packing> — **MIT**, exact
-  certificates (`certificates/best` and `certificates/parents` scanned with the
-  same half-angle conversion; no wins).
+- <https://github.com/franciscouzo/square-packing> — exact certificates
+  (`certificates/best` and `certificates/parents`, plus live-search records).
+  The **`n = 130`** record in commit `3a4d95c` is used in v1.9 (section 11);
+  every other layout scanned added no win above `1e-7`.
 - <https://github.com/JoostdeWinter/joostdewinter.github.io> — public
   certificates for 11 puzzles with `n ≤ 1000` (scanned; no wins).
 - <https://github.com/jlevy/squares> — **MIT for code, CC BY 4.0 for data and
@@ -239,16 +257,19 @@ stale and polluted by the overlap/angle exploit; see `CHANGELOG.md`.
 ## Attribution text
 
 If you reuse `data/selected_layouts.csv.gz` or
-`data/submission_22.265919937.csv.gz`, please credit at least:
+`data/submission_22.265739931.csv.gz`, please credit at least:
 
 > Layouts selected from public packings by alexchilton’s *Squares 101* starter
 > kit (**dataset v18**, 2026-10-28), which credits kmmmvs, aqibrazadev,
 > kirilltym, avazaku, seshurajup, prvsiyan, lightningv08, malyshevdanil, Couzo
-> and others; ten layouts from the same kit’s v16 `best_current.csv`; four input
-> packings by Amund Kristiansen (CC0, via jlevy/squares issues #798 and #819);
-> two layouts from the v1.4 refresh of kmmmvs v59 and alexchilton v17; and 16
-> layouts refined with evand’s fq solver (MIT), released here as CC0; baseline
-> from the public squares-in-squares community. Official metric v17 by Kaggle.
+> and others; one layout by Francisco Couzo’s square-packing live search
+> (refining PingYou Ltd / BuddenPing, with earlier credit to Nate
+> Chaoweeraprasit / itsnaka); ten layouts from the same kit’s v16
+> `best_current.csv`; four input packings by Amund Kristiansen (CC0, via
+> jlevy/squares issues #798 and #819); two layouts from the v1.4 refresh of
+> kmmmvs v59 and alexchilton v17; and 16 layouts refined with evand’s fq solver
+> (MIT), released here as CC0; baseline from the public squares-in-squares
+> community. Official metric v17 by Kaggle.
 
 If an upstream author asks for a layout to be removed, replace that puzzle from
 `manifests/selections.json` and re-run `make verify`.

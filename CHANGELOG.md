@@ -4,6 +4,43 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.9.0 — 2026-10-28 — 22.265739930709113
+
+**Gain: 0.000180006207** over v1.8.0, **0.025660823828** over the v4 baseline.
+216 whole puzzles differ from v4. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.8.0) | 22.265919936916490 |
+| New total | 22.265739930709113 |
+| Gain this jump | 0.000180006207 |
+| Gain vs v4 baseline | 0.025660823828 |
+| Puzzles different from v4 | 216 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `a4dbbf3f3a5d42e48c27642082c56ca5e235e0e6a8d97a61f245512b7fa05b70` |
+
+Trigger: `franciscouzo/square-packing` commit `3a4d95c` (2026-10-27 19:42,
+“Land the browser record at 130”) published a new **`n = 130`** packing at
+`L = 11.902430645986529`, with a verified exact rational side
+`466915711841738962256077475351530705109199164124122993/39228601764570445403995003040207131754000000000000000`
+in `certificates/n130.json`. Our v1.8 `L` was `11.904483032526690`, so the
+whole-puzzle gain is `0.002052386540` (`L`), or `0.000180006207` in the metric.
+The layout is copied verbatim into `data/couzo_n130.csv`; credit goes to
+Francisco Couzo (square-packing live search), refining the packing of PingYou
+Ltd (BuddenPing), with earlier construction credit to Nate Chaoweeraprasit
+(itsnaka).
+
+A full rescan of every refreshed public repository — bestbryant’s 2026-10-28
+maintenance cycle (their own score is 22.26831277437718, above ours), couzo,
+TheSnakeFang, nayan268, rushikesh648, Ujjwalupreti and amin076 — found **no other
+win above `1e-7`**. The `fq` sweep over the v18 layouts that was running in
+parallel is not included in this release.
+
+Validation: the `n = 130` subset scored **0 rejected**; the full 1,000-puzzle
+file scored **0 rejected** at exactly `22.265739930709113`; the text-preserving
+merge reproduced the same sha256.
+
 ## v1.8.0 — 2026-10-28 — 22.265919936916490
 
 **Gain: 0.014557619964** over v1.7.0, **0.025480817621** over the v4 baseline.

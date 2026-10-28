@@ -1,16 +1,16 @@
-# Squares in Squares — reproducible 22.2659199369
+# Squares in Squares — reproducible 22.2657399307
 
 Reproducible pipeline and validated result for the Kaggle competition
 **“Packing N Unit Squares into the Smallest Square”** (`squares-in-squares`).
 
 | | official metric v17 |
 |---|---:|
-| **Submitted result** | **22.265919936916490** |
-| Previous result (v1.7.0) | 22.280477556880594 |
+| **Submitted result** | **22.265739930709113** |
+| Previous result (v1.8.0) | 22.265919936916490 |
 | Previous baseline (v4) | 22.291400754537293 |
-| Improvement vs v1.7 | **0.014557619964** |
-| Improvement vs v4 | **0.025480817621** |
-| Puzzles replaced | 215 of 1000 |
+| Improvement vs v1.8 | **0.000180006207** |
+| Improvement vs v4 | **0.025660823828** |
+| Puzzles replaced | 216 of 1000 |
 | Rows | 500,500 |
 | Rejected puzzles | **0** |
 
@@ -20,8 +20,8 @@ official metric from the submitted decimal text.
 
 The submitted file:
 
-- sha256 `faa01f1374d1a1aaa8eb5f80d523222fced13ee660e50bfdc8fa0843a3713cd3`
-- committed (gzipped) as `data/submission_22.265919937.csv.gz`
+- sha256 `a4dbbf3f3a5d42e48c27642082c56ca5e235e0e6a8d97a61f245512b7fa05b70`
+- committed (gzipped) as `data/submission_22.265739931.csv.gz`
 - rebuilt byte-for-byte by `make reproduce`
 - re-scored against metric v17 by `make verify`, with **0 rejected** puzzles
 
@@ -40,7 +40,7 @@ Expected final lines of `make verify`:
 ```
 structure: OK (500,500 rows, 1000 puzzles, ids and decimal literals valid)
 sha256: matches the submitted file
-official total: 22.26591993691649  rejected=0
+official total: 22.265739930709113  rejected=0
 official metric: OK (exact total, per-puzzle L matches, 0 rejected)
 ```
 
@@ -49,7 +49,7 @@ To submit (this repository does not submit for you):
 ```bash
 kaggle competitions submit -c squares-in-squares \
   -f submission.csv \
-  -m "alexchilton v18 public refresh, official 22.2659199369, 0 rejected"
+  -m "couzo n130 certified record, official 22.2657399307, 0 rejected"
 ```
 
 ## What the metric enforces
@@ -74,9 +74,10 @@ anything is merged.
 public sources (pinned by sha256)
         │
         ├── baseline_v4.csv ........................ 22.291400754537293
-        │       (785 puzzles kept unchanged)
+        │       (784 puzzles kept unchanged)
         │
         ├── 183 layouts from alexchilton v18   (CSV text, verbatim, v1.8)
+        ├── 1 layout from couzo/square-packing (CSV text, verbatim, v1.9)
         ├── 10 layouts from best_current.csv   (CSV text, verbatim, v16)
         ├── 4 layouts from amundsk inputs      (centres verbatim, deg→rad)
         ├── 1 layout refined with fq           (binary64 text, whole puzzles, v1.3)
@@ -90,7 +91,7 @@ public sources (pinned by sha256)
                     │
              scripts/merge_final.py      (whole-puzzle replacement)
                     │
-             submission.csv  ........... 22.265919936916490, 0 rejected
+             submission.csv  ........... 22.265739930709113, 0 rejected
 ```
 
 ### 1. Baseline
@@ -142,7 +143,13 @@ the newly refreshed **alexchilton v18** starter kit (2026-10-28): 183 of its
 whole puzzles beat the v1.7 result by more than `1e-7` — 139 are new puzzles and
 44 upgrade layouts that were already replaced. Thirteen of the 196 v18 puzzles
 that would have won against v1.5 were already superseded by the `fq` sweeps, and
-the public `busyaprime` fq packings added no puzzle beyond v18.
+the public `busyaprime` fq packings added no puzzle beyond v18. v1.9 then picked
+up one new public record: `franciscouzo/square-packing` commit `3a4d95c` landed
+`n = 130` at `11.902430645986529` with an exact rational certificate, beating our
+`11.904483032526690` by `0.002052387`. A rescan of every refreshed GitHub
+repository (bestbryant’s 2026-10-28 maintenance cycle, couzo, TheSnakeFang,
+nayan268, rushikesh648, Ujjwalupreti and amin076) found no other win above
+`1e-7`.
 `manifests/selections.json` stores the baseline and final `L` text, the
 `1/sqrt(n)` contribution of each replacement, and a sha256 of the canonical
 layout text.
@@ -194,17 +201,22 @@ The gain is concentrated in a few puzzles:
 | 917 | 0.013815883 | 0.000456241 | 0.006470859 |
 | 549 | 0.010266751 | 0.000438174 | 0.006909033 |
 
-The top 10 contribute `0.006909033` of the `0.025480818` total (27.1%).
-`917` is the biggest single v1.8 win. The full 215-row breakdown is in
+The top 10 contribute `0.006909033` of the `0.025660824` total (26.9%).
+`917` is the biggest single v1.8 win. The full 216-row breakdown is in
 `manifests/selections.json` and `CHANGELOG.md`.
 
-Source attribution of the 215 replacements:
+Source attribution of the 216 replacements:
 
 - 183 from `best_current.csv` in
   [`alexchilton/squares-in-squares-starter-kit`](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit)
   (dataset **v18**, 2026-10-28, sha256 `c26e41f4…`), itself a credited merge of
   public layouts; stored whole in `data/alex18_refresh.csv`;
-- 10 from the same dataset’s earlier **v16** `best_current.csv`
+- 1 from `franciscouzo/square-packing` commit `3a4d95c` (`n = 130`,
+  `certificates/n130.json`, exact rational side
+  `466915711841738962256077475351530705109199164124122993/39228601764570445403995003040207131754000000000000000`),
+  stored whole in `data/couzo_n130.csv`; credited to Francisco Couzo, PingYou
+  Ltd (BuddenPing) and Nate Chaoweeraprasit (itsnaka);
+- 10 from the alexchilton dataset’s earlier **v16** `best_current.csv`
   (sha256 `a8812653…`), still the best for `n = 232, 335, 372, 373, 412, 453,
   454, 689, 696, 751`;
 - 4 from Amund Kristiansen’s CC0 input packings in the
@@ -227,7 +239,7 @@ Source attribution of the 215 replacements:
   `data/fq_v13_refinement.csv` (CC0).
 
 The four `fq` passes still supply `0.002632886`, or 10.3%, of the
-`0.025480818` total: `0.000003640` from v1.3, `0.000510828` from v1.5,
+`0.025660824` total: `0.000003640` from v1.3, `0.000510828` from v1.5,
 `0.000456124` from v1.6 and `0.001662294` from v1.7. v1.8 supersedes 44 of the
 layouts those passes had produced, so their contribution is now smaller than at
 the v1.7 peak even though no `fq` layout was ever made worse. `n = 923`
@@ -245,14 +257,16 @@ LICENSE                         MIT for our code; data keeps its upstream terms
 
 data/
   baseline_v4.csv.gz            pinned input, 22.291400754537293
-  selected_layouts.csv.gz       147,064 rows: the 215 replacement puzzles
+  selected_layouts.csv.gz       147,194 rows: the 216 replacement puzzles
   alex18_refresh.csv            127,901 rows: the 183 v1.8 layouts (alexchilton v18)
+  couzo_n130.csv                130 rows: the certified v1.9 n=130 record
   fq_v13_refinement.csv         refined source layout for the 1 v1.3 puzzle
   v14_public_refresh.csv        the 2 v1.4 layouts not superseded by fq
   fq_v15_refinement.csv         the 1 layout still from the v1.5 pass
   fq_v16_refinement.csv         2 layouts refined in v1.6 (second fq sweep)
   fq_v17_refinement.csv         12 layouts still from the v1.7 sweep
-  submission_22.265919937.csv.gz  the validated result (v1.8.0)
+  submission_22.265739931.csv.gz  the validated result (v1.9.0)
+  submission_22.265919937.csv.gz  previous validated result (v1.8.0)
   submission_22.280477557.csv.gz  previous validated result (v1.7.0)
   submission_22.280745611.csv.gz  previous validated result (v1.6.0)
   submission_22.280759977.csv.gz  previous validated result (v1.5.0)
@@ -320,9 +334,9 @@ make any change fail loudly instead of silently changing the result.
 ## Limitations
 
 - This is a recombination of public layouts plus rigorous selection and
-  validation, not a new geometric construction. 785 of 1,000 puzzles are
+  validation, not a new geometric construction. 784 of 1,000 puzzles are
   unchanged from the baseline.
-- The gain is small (`0.02548`) because the public pool is mature; the remaining
+- The gain is small (`0.02566`) because the public pool is mature; the remaining
   legitimate gap to the top of the leaderboard needs new constructions, not more
   merging.
 - Some public sources used while searching are not needed for the result and are

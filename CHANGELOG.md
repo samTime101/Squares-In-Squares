@@ -4,6 +4,55 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.12.0 — 2026-10-28 — 22.26413286984186
+
+**Gain: 0.001214605758** over v1.11.0, **0.027267884695** over the v4 baseline.
+221 whole puzzles differ from v4. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.11.0) | 22.26534747560024 |
+| New total | 22.26413286984186 |
+| Gain this jump | 0.001214605758 |
+| Gain vs v4 baseline | 0.027267884695 |
+| Puzzles different from v4 | 221 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `c528417c1afba43cb184c0bfc37ffe6e9df58eb9ffed361c983f774650389d92` |
+
+Trigger: a fresh scan of every refreshed public portfolio downloaded from
+Kaggle found **busyaprime’s v3**
+[`33 | Squares in Squares FQ-Quenched Packings`](https://www.kaggle.com/datasets/busyaprime/squares-in-squares-fq-quenched-packings)
+(CC BY 4.0, 2026-10-28 10:14 UTC, 28 puzzles). Twenty of its whole puzzles beat
+the v1.11 official `L`: 14 upgrade alexchilton v18 layouts, one upgrades the
+v1.11 fault-line DP layout at `n = 917`, and five are new replacements
+(`n = 421, 645, 760, 925, 992`). The largest incremental contributions:
+
+| n | ΔL vs v1.11 | contribution `ΔL/sqrt(n)` |
+|---:|---:|---:|
+| 546 | 0.005542237 | 0.000237186 |
+| 808 | 0.006671634 | 0.000234707 |
+| 992 | 0.004421588 | 0.000140386 |
+| 857 | 0.003007465 | 0.000102733 |
+| 760 | 0.002296315 | 0.000083296 |
+| 933 | 0.002336817 | 0.000076504 |
+| 421 | 0.001478048 | 0.000072036 |
+| 699 | 0.001462987 | 0.000055335 |
+| 925 | 0.001669369 | 0.000054889 |
+| 866 | 0.001180308 | 0.000040108 |
+
+The remaining ten add `0.000116811`. All twenty layouts are stored whole in
+`data/busyaprime_v3.csv` (16,156 rows, sha256 `9fde168a…`), decimal text
+verbatim, no row splicing. Credit: busyaprime (dataset, CC BY 4.0), Evan
+Daniel’s `fq` (MIT), and the public starting packings credited in the dataset
+description, including Malyshev Danil, ntumlnoob, Nilanjan Saha, alexchilton
+and kirilltym. Output redistribution follows CC BY 4.0.
+
+Validation: the 20-puzzle candidate scored **0 rejected** at
+`22.26413286984186`; the full 1,000-puzzle file scored **0 rejected** at the
+same total; `make reproduce`, `make verify` and `make from-sources` all match
+byte-for-byte.
+
 ## v1.11.0 — 2026-10-28 — 22.26534747560024
 
 **Gain: 0.000053028400** over v1.10.0, **0.026053278937** over the v4 baseline.

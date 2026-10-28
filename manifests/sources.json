@@ -154,6 +154,15 @@
    "sha256": "0586a32726a3799e3122f9935821f21c2332eb8f8d6ce568262f3c243aa4671c",
    "license": "CC0 (our own refinement; alexchilton fault_dp is CC0)",
    "credit": "Whole-puzzle fault-line DP replacement layouts for n=856 and n=917, computed here with alexchilton fault_dp (CC0). No upstream rows are spliced."
+  },
+  {
+   "id": "busyaprime_v3",
+   "kind": "repo-file",
+   "file": "selected.csv",
+   "path": "data/busyaprime_v3.csv",
+   "sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "license": "CC BY 4.0 (busyaprime dataset; fq solver MIT; contact polish Apache-2.0)",
+   "credit": "Whole-puzzle fq quench and basin-hopping layouts from busyaprime, \"33 | Squares in Squares FQ-Quenched Packings\" v3 (2026-10-28, CC BY 4.0). Starting packings are public work credited there; the quench engine is Evan Daniel's fq (MIT). No upstream rows are spliced."
   }
  ]
 }

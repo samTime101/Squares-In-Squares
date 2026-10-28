@@ -2,11 +2,11 @@
  "format_version": 1,
  "min_gain": 1e-09,
  "baseline_total": 22.291400754537293,
- "final_total": 22.26534747560024,
- "gain": 0.026053278937052227,
- "n_replaced": 216,
- "expected_final_sha256": "27847666ee8515ff9bb0d84dd181fc140c61bbe18b24e9bd0d4c02c2085481f9",
- "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5-v1.7 added fq kick/shrink refinements; v1.8 replaced or upgraded 183 puzzles with alexchilton v18 best_current.csv; v1.9 adds the certified n=130 record from franciscouzo/square-packing commit 3a4d95c, stored whole in data/couzo_n130.csv; v1.10 refines 7 of the v18 layouts with fq kick/shrink (seed 1), stored whole in data/fq_v20_refinement.csv; v1.11 replaces n=856 and n=917 with fault-line DP layouts stored whole in data/fault_dp_v21.csv.",
+ "final_total": 22.26413286984186,
+ "gain": 0.02726788469543351,
+ "n_replaced": 221,
+ "expected_final_sha256": "c528417c1afba43cb184c0bfc37ffe6e9df58eb9ffed361c983f774650389d92",
+ "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5-v1.7 added fq kick/shrink refinements; v1.8 replaced or upgraded 183 puzzles with alexchilton v18 best_current.csv; v1.9 adds the certified n=130 record from franciscouzo/square-packing commit 3a4d95c, stored whole in data/couzo_n130.csv; v1.10 refines 7 of the v18 layouts with fq kick/shrink (seed 1), stored whole in data/fq_v20_refinement.csv; v1.11 replaces n=856 and n=917 with fault-line DP layouts stored whole in data/fault_dp_v21.csv; v1.12 replaces 20 whole puzzles with busyaprime v3 fq/basin-hopping layouts stored whole in data/busyaprime_v3.csv.",
  "replaced": [
   {
    "n": 130,
@@ -385,6 +385,18 @@
    "contribution": 0.00025329121597030197
   },
   {
+   "n": 421,
+   "L_baseline": "20.97627399811199828075986722567076142278409974618406",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "kind": "csv",
+   "transform": "verbatim",
+   "layout_sha256": "498925dca89a79f1d7a1005a8e3c2bdbfa4195c0d67cb59ee2c89d006da8591c",
+   "L_final": "20.97479595049744827632696012185262239624417965705697",
+   "delta_L": 0.001478047614551059,
+   "contribution": 7.203563302209047e-05
+  },
+  {
    "n": 423,
    "L_baseline": "20.99602601540381783923132169163896664115677230992178",
    "source": "alex18_refresh/selected.csv",
@@ -746,15 +758,15 @@
   },
   {
    "n": 546,
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "fb0673c48d397e8568ed3b252fffa4782c5280236ac590372f069f8d4a408101",
+   "layout_sha256": "711244bcc7d72a44e4d9110812c73675684b851f4346c923d15d4283a7a47264",
    "L_baseline": "23.85953034273991730923132169163813933332634939903364",
-   "L_final": "23.85619662690163762853895459101453184718380224582661",
-   "delta_L": 0.0033337158382771293,
-   "contribution": 0.0001426698672040511
+   "L_final": "23.85065439025879926923132169163889856428894147377727",
+   "delta_L": 0.008875952481115945,
+   "contribution": 0.00037985569953218393
   },
   {
    "n": 547,
@@ -1069,6 +1081,18 @@
    "contribution": 0.00019633125376036537
   },
   {
+   "n": 645,
+   "L_baseline": "25.87133340594862200000000000000000000000000000000000",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "kind": "csv",
+   "transform": "verbatim",
+   "layout_sha256": "1e195839690020e3e7c0bbebdcedcaff22e0d16672e84b66c1ccb5c225f71a39",
+   "L_final": "25.87031812254781770396175612502437938442196610208899",
+   "delta_L": 0.0010152834008039235,
+   "contribution": 3.997674486688364e-05
+  },
+  {
    "n": 646,
    "source": "alex18_refresh/selected.csv",
    "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
@@ -1095,14 +1119,14 @@
   {
    "n": 648,
    "L_baseline": "25.90883285759344930961566064483836422701392878465702",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "561957534b8300a6daedb73a1b8ee3f04b65aea75411fbeb3168614de71c95c0",
-   "L_final": "25.90875165901396797920754530380646634978681890237380",
-   "delta_L": 8.119857947974651e-05,
-   "contribution": 3.189781454046867e-06
+   "layout_sha256": "25013e07dd2a5cd9bc49ad2cbee156a1418fab90c8d4c71090b34c94225c15df",
+   "L_final": "25.90833806340910118486145002459799404907135581554938",
+   "delta_L": 0.0004947941843482795,
+   "contribution": 1.943735128024084e-05
   },
   {
    "n": 649,
@@ -1299,14 +1323,14 @@
   {
    "n": 699,
    "L_baseline": "26.89978233879204112923132169019106277047362903204936",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "369cbe1b451a34fa2d378a0972adb6055346420c74847c876c84cb1a1ae3f05b",
-   "L_final": "26.89860297481847403731488454828269127141417693821743",
-   "delta_L": 0.0011793639735664385,
-   "contribution": 4.460764226476446e-05
+   "layout_sha256": "666b314e6703ee1c03211b472bcebfe4c10f11b33a2136d6867a5d311a0f2805",
+   "L_final": "26.89713998757115626923132169163831087176026481732180",
+   "delta_L": 0.0026423512208850752,
+   "contribution": 9.994290197169991e-05
   },
   {
    "n": 701,
@@ -1490,15 +1514,15 @@
   },
   {
    "n": 750,
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "fb49f8ab3943d55b14a982e65141923d56009cdc05a24e37d19a0210c3b09a01",
+   "layout_sha256": "8ad7bc71b84338ace1b4a4c857f9de2ad70f5384e3d9f0c78f46d971dd58987c",
    "L_baseline": "27.86076933634652305409035395585958492174744427153042",
-   "L_final": "27.86050596972945504452224588570545017879698806073818",
-   "delta_L": 0.000263366617065941,
-   "contribution": 9.616789137389395e-06
+   "L_final": "27.86035869601352011669529352530737056916090324490227",
+   "delta_L": 0.00041064033300131086,
+   "contribution": 1.499446489375007e-05
   },
   {
    "n": 751,
@@ -1515,14 +1539,14 @@
   {
    "n": 752,
    "L_baseline": "27.88819695175278400000000000000000000000000000000000",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "347fc0d5c7d5bfea0925a04af6f7f83a108af0170b7f82371f8debb7373d90f6",
-   "L_final": "27.88329235858731759759498742488242769577762278342138",
-   "delta_L": 0.004904593165466764,
-   "contribution": 0.00017885211009536033
+   "layout_sha256": "da81fd96f366d5279e2e34d656ae1f9c42401b338d74c1d1c5eb535f8644f64b",
+   "L_final": "27.88327614823808387996554429844044271025375964013658",
+   "delta_L": 0.004920803514700367,
+   "contribution": 0.0001794432407086447
   },
   {
    "n": 753,
@@ -1607,6 +1631,18 @@
    "L_final": "27.97160860500090710671792339864558896579492472650961",
    "delta_L": 0.00405052895224145,
    "contribution": 0.00014702488649973012
+  },
+  {
+   "n": 760,
+   "L_baseline": "27.99292323333215357025961342204758276480719958296266",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "kind": "csv",
+   "transform": "verbatim",
+   "layout_sha256": "21b0eefe4305e85362a28c3a7bc48576498d91dc82b2bc36f7e302c256c9244b",
+   "L_final": "27.99062691784233781887902047863894792216109598110579",
+   "delta_L": 0.002296315489815015,
+   "contribution": 8.329611753102659e-05
   },
   {
    "n": 761,
@@ -1791,14 +1827,14 @@
   {
    "n": 808,
    "L_baseline": "28.88248586707946752176493209758971286948650005102007",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "b3bb6202043746ee990f119cb63e636f21ae873b92de573c92295448aa377057",
-   "L_final": "28.88204743124364886905517108513725137826345668225291",
-   "delta_L": 0.0004384358358180407,
-   "contribution": 1.542411888016734e-05
+   "layout_sha256": "6e6a74272f8fe82fbccb728e8381841e62906bd67f5fb6e53e28d3acf74d3804",
+   "L_final": "28.87537579768520649225651045515036287250389122925804",
+   "delta_L": 0.007110069394261842,
+   "contribution": 0.0002501313684332313
   },
   {
    "n": 809,
@@ -1935,26 +1971,26 @@
   {
    "n": 857,
    "L_baseline": "29.77469754529803969826417072725568299390913307791973",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "10a1d1715e114c54a829399618e5afc65b54711b0a0b76f1468c474b3116c22f",
-   "L_final": "29.77223823470886931871061406946635420768959814191931",
-   "delta_L": 0.0024593105891703715,
-   "contribution": 8.400844941394444e-05
+   "layout_sha256": "e3fff572bdce40e45020980ce82ac4744750134b72c2b31f5e5a6b4429f7494f",
+   "L_final": "29.76923076923756401923132169082261316163569466256006",
+   "delta_L": 0.005466776060476519,
+   "contribution": 0.000186741512908636
   },
   {
    "n": 858,
    "L_baseline": "29.78882155769490951231474254423550140632389993957531",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "e546d49d4c143c9f9e94c136eb9bbf66ee18fb3fa5fc74f9b0e365783f2ce8b5",
-   "L_final": "29.78442362043289458506395921169586186292780905354877",
-   "delta_L": 0.004397937262016427,
-   "contribution": 0.00015014310252611828
+   "layout_sha256": "b43f82f15c914c00e1cb91e0fd054f13bb4da90fa10b058be192ee87aac994f4",
+   "L_final": "29.78429047214477186150469555892044135264945487017121",
+   "delta_L": 0.004531085550137703,
+   "contribution": 0.00015468871013340008
   },
   {
    "n": 859,
@@ -2031,26 +2067,26 @@
   {
    "n": 866,
    "L_baseline": "29.88290355812604322334303427495172786949648079575625",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "1c6d3e4147a60cda3f9079418ef8926071e23a0b88ca88c130415dbdc06e9e9f",
-   "L_final": "29.88160021961478580000000000000000000000000000000000",
-   "delta_L": 0.0013033385112564133,
-   "contribution": 4.428924552264867e-05
+   "layout_sha256": "54fce46082e759db3c9406075583a9170570c91c05d6f9f3e12f7d12c373f083",
+   "L_final": "29.88041991196683521629785729702256645325728856687234",
+   "delta_L": 0.0024836461592059322,
+   "contribution": 8.43977321213477e-05
   },
   {
    "n": 867,
    "L_baseline": "29.88821111229899530708197112037060759606811824820655",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "b3816dbdfb252e60b65e935aa114a16f9db28d738e4896cee0f96444e26e7638",
-   "L_final": "29.88762228436681493357887130916304058761342283530792",
-   "delta_L": 0.0005888279321801804,
-   "contribution": 1.9997645008858697e-05
+   "layout_sha256": "7fc7f69b3cb42dac45c981194347db0a857f1ae2314c6bffdf1499dbd4109993",
+   "L_final": "29.88761876928519596923132169162858663972037402272006",
+   "delta_L": 0.0005923430137997343,
+   "contribution": 2.0117023439404166e-05
   },
   {
    "n": 868,
@@ -2211,14 +2247,14 @@
   {
    "n": 917,
    "L_baseline": "30.78427000101194400000000000000000000000000000000000",
-   "source": "fault_dp_v21/selected.csv",
-   "source_sha256": "0586a32726a3799e3122f9935821f21c2332eb8f8d6ce568262f3c243aa4671c",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "91cdb07734acbe45e60b27a0412d7053316755e71a994b42fd1f18e56421293e",
-   "L_final": "30.76885433595647587000000000000000000000000000000000",
-   "delta_L": 0.015415665055467542,
-   "contribution": 0.0005090701094529661
+   "layout_sha256": "3c4b7fbe5f1fb42f066bc800323178249244b5357fe338b0c5dfb7cc09ff5a4f",
+   "L_final": "30.76879972589597536923132168160219350036857739534888",
+   "delta_L": 0.015470275115969656,
+   "contribution": 0.0005108734925296621
   },
   {
    "n": 918,
@@ -2305,6 +2341,18 @@
    "contribution": 7.019245932369311e-06
   },
   {
+   "n": 925,
+   "L_baseline": "30.86782773039005481628717798329086663946902002080246",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "kind": "csv",
+   "transform": "verbatim",
+   "layout_sha256": "ac447103615a4f98ce2b773746f5dbcbcdc8a956b446859fe1ab223ed0c5ae17",
+   "L_final": "30.86615836137882866197553840564938634823856578363122",
+   "delta_L": 0.0016693690112248305,
+   "contribution": 5.488851497686155e-05
+  },
+  {
    "n": 926,
    "L_baseline": "30.88290365076591505741883681838361757450077824592222",
    "source": "alex18_refresh/selected.csv",
@@ -2319,14 +2367,14 @@
   {
    "n": 927,
    "L_baseline": "30.88974742216496366071673607802352787702443132858094",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "14b570886bebdb9dc47ca8d67946515e4273d8d90117a338956b9a140682c90a",
-   "L_final": "30.88972736286729630000000000000000000000000000000000",
-   "delta_L": 2.0059297664687392e-05,
-   "contribution": 6.588337762809706e-07
+   "layout_sha256": "43ec73ac78edfd6c371ff156c72a8338258dc78b4fb6ed6e85617eadd618fd75",
+   "L_final": "30.88897860061839666923132169163713510236375732367281",
+   "delta_L": 0.0007688215465648796,
+   "contribution": 2.5251412650464274e-05
   },
   {
    "n": 928,
@@ -2367,14 +2415,14 @@
   {
    "n": 933,
    "L_baseline": "30.97170963384289601653702527252463984146355497153149",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "fa13d1cc7f92b57882982662f0f14549f7ac7dd45655cf6213617789ff14d3f8",
-   "L_final": "30.97143958301721051923132169162903779309693613652925",
-   "delta_L": 0.00027005082568365424,
-   "contribution": 8.84106711854774e-06
+   "layout_sha256": "1f653683a683ee9714dc2491a908f583a206df69abdca5259f26ae998a9bbfdf",
+   "L_final": "30.96910276596527466923132169151860125035382507737775",
+   "delta_L": 0.0026068678776205445,
+   "contribution": 8.534502280036671e-05
   },
   {
    "n": 934,
@@ -2523,14 +2571,14 @@
   {
    "n": 988,
    "L_baseline": "31.88290353640932014662638212214928329674417040437993",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "1649d72c8243db9a8ebd80debde1f8c6999f9e106f393935d249c1e6e558c495",
-   "L_final": "31.88160022163266890000000000000000000000000000000000",
-   "delta_L": 0.0013033147766492448,
-   "contribution": 4.1463966687154674e-05
+   "layout_sha256": "8fbbd621a0d9b5ce487ec5b321de0d7f32cdfed6eb133a476abb2e2d368a2743",
+   "L_final": "31.88111050108122073731546971370287414968294866078831",
+   "delta_L": 0.0017930353280988243,
+   "contribution": 5.704405293732781e-05
   },
   {
    "n": 989,
@@ -2569,6 +2617,18 @@
    "contribution": 4.452451940966924e-06
   },
   {
+   "n": 992,
+   "L_baseline": "31.92479159584969400000000000000000000000000000000000",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
+   "kind": "csv",
+   "transform": "verbatim",
+   "layout_sha256": "3005bd803aec3889a4c050006453a3832a8ede6f88d9b6df9feaf2e6b8691704",
+   "L_final": "31.92037000745833281032852482516238611089470127615747",
+   "delta_L": 0.004421588391359421,
+   "contribution": 0.00014038557181130363
+  },
+  {
    "n": 995,
    "L_baseline": "31.96385521021491870349452207954128208683148548822653",
    "source": "alex18_refresh/selected.csv",
@@ -2594,15 +2654,15 @@
   },
   {
    "n": 997,
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "busyaprime_v3/selected.csv",
+   "source_sha256": "9fde168ae25be71b9975fbc08673c5ef91763b6ddeefdcf216425cf485ef1369",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "53d7e7df9dea0510e32480658809b301dcf444d74a6e4a254a8314d8a1065a65",
+   "layout_sha256": "ff0a01ea624961237375ea33fddfbd7a29e8da9214ed975202f3e22a67c56a62",
    "L_baseline": "31.99428781220315059923132169129222855172045289686783",
-   "L_final": "31.99059742818166986511415047094060890910332350849265",
-   "delta_L": 0.0036903840214819184,
-   "contribution": 0.00011687563462036385
+   "L_final": "31.99032613572285486923132169163801087176026481688103",
+   "delta_L": 0.003961676480294329,
+   "contribution": 0.00012546755299710962
   }
  ]
 }

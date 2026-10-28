@@ -4,6 +4,48 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.8.0 — 2026-10-28 — 22.265919936916490
+
+**Gain: 0.014557619964** over v1.7.0, **0.025480817621** over the v4 baseline.
+215 whole puzzles differ from v4; v1.8 replaces or upgrades 183 of them with the
+refreshed **alexchilton v18** portfolio. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.7.0) | 22.280477556880594 |
+| New total | 22.265919936916490 |
+| Gain this jump | 0.014557619964 |
+| Gain vs v4 baseline | 0.025480817621 |
+| Puzzles different from v4 | 215 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `faa01f1374d1a1aaa8eb5f80d523222fced13ee660e50bfdc8fa0843a3713cd3` |
+
+Trigger: `alexchilton/squares-in-squares-starter-kit` published **v18** at
+03:18 UTC on 2026-10-28, with a newer `best_current.csv` (25,742,315 bytes,
+sha256 `c26e41f49a62cc2010022262ae9505c6f8e8180765ab015b6cfe847d6a4bf5ba`). The
+previous portfolio scan had used v16; rescanning every whole puzzle in v18
+against the **v1.7 official per-puzzle `L`** found **183 wins** above the `1e-7`
+screen: **139 new puzzles and 44 upgrades** of existing replacements. Each is
+copied whole and verbatim into `data/alex18_refresh.csv` (donor
+`alex18_refresh`), never row-spliced.
+
+Thirteen of the 196 v18 layouts that would have won against v1.5 are now
+superseded by the v1.5–v1.7 `fq` work and were not used. The other new public
+portfolio, `busyaprime/squares-in-squares-fq-quenched-packings` v1, has 31 wins
+against v1.5 but **adds no new puzzle**: every one is already covered by v18, and
+at `n = 808` its layout differs from v18 by only `3.55e-15`, so the v18 text was
+kept.
+
+Largest single-puzzle `L` improvements over v1.7: `917` (0.013816), `744`
+(0.010682), `815` (0.010470), `549` (0.010267) and `978` (0.009484); their
+metric contributions are `0.001956`, 13.4% of the jump. The full 215-row
+breakdown is in `manifests/selections.json`.
+
+Validation: the 183 replaced puzzles scored **0 rejected** as a subset; the full
+1,000-puzzle file scored **0 rejected** at exactly
+`22.265919936916490`; the text-preserving merge reproduced the same sha256.
+
 ## v1.7.0 — 2026-10-27 — 22.280477556880594
 
 **Gain: 0.000268053746** over v1.6.0, **0.010923197657** over the v4 baseline.

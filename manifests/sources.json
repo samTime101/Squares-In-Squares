@@ -27,17 +27,6 @@
    "credit": "Merge of public layouts by alexchilton, credited there to kmmmvs, aqibrazadev, kirilltym, avazaku, seshurajup, prvsiyan, lightningv08, malyshevdanil and others."
   },
   {
-   "id": "kmmmvs/squares-in-squares-best-packings",
-   "kind": "kaggle-dataset",
-   "ref": "kmmmvs/squares-in-squares-best-packings",
-   "version": 56,
-   "url": "https://www.kaggle.com/api/v1/datasets/download/kmmmvs/squares-in-squares-best-packings?datasetVersionNumber=56",
-   "file": "submission.csv",
-   "sha256": "6663fbbd3b6fc0514ac2f495476a2dcb726d02fc83471b42e9ee875718b1da71",
-   "license": "Other (specified in description)",
-   "credit": "kmmmvs, Squares in Squares: validated portfolio (Kaggle dataset v56). The dataset description itself asks users to replace whole n-square groups, never individual rows."
-  },
-  {
    "id": "amundsk-issue798-n334",
    "kind": "url",
    "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s334_amund.input.txt",
@@ -45,18 +34,6 @@
    "sha256": "a68ea899d7093bbb996572cc65d52c774917728f324b253b4c36039957b58a85",
    "license": "CC0-1.0",
    "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=334, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
-   "id": "amundsk-issue798-n343",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s343_amund.input.txt",
-   "file": "s343_amund.input.txt",
-   "sha256": "8f4d05923d1eafefe2ef87e3f7273d5d69293a64bdbf91c6a300e4d4e7b8507f",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=343, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
    "issue": "https://github.com/jlevy/squares/issues/798",
    "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
    "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
@@ -74,18 +51,6 @@
    "revision": "f916f69f0ae570935991440712a08ad930469da3"
   },
   {
-   "id": "amundsk-issue798-n376",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s376_amund.input.txt",
-   "file": "s376_amund.input.txt",
-   "sha256": "2a495a4d7de04d4c3cef69aa85a1abeacbed9bdf6ecdf7ad619e7feabc029857",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=376, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
    "id": "amundsk-issue798-n377",
    "kind": "url",
    "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s377_amund.input.txt",
@@ -98,18 +63,6 @@
    "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
   },
   {
-   "id": "amundsk-issue798-n379",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s379_amund.input.txt",
-   "file": "s379_amund.input.txt",
-   "sha256": "c2701728fb2111ac100ad9348e149bb29f86633b103834c89ee9d489df807a30",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=379, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
    "id": "amundsk-issue798-n382",
    "kind": "url",
    "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s382_amund.input.txt",
@@ -117,42 +70,6 @@
    "sha256": "a4c84f56251ab7f142af06afbbbd33b4cf3edf8c6ff3bc2c4072883cd22c8a24",
    "license": "CC0-1.0",
    "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=382, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
-   "id": "amundsk-issue798-n458",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s458_amund.input.txt",
-   "file": "s458_amund.input.txt",
-   "sha256": "c004e78290e7228c8b5f6bbd83ca913a97d82bbadad10f1e7c4695983726f75e",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=458, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
-   "id": "amundsk-issue798-n502",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s502_amund.input.txt",
-   "file": "s502_amund.input.txt",
-   "sha256": "04258856eb04f94a7b92eb74d73f10b313f82a77b45ce8e8ba1d3e09acff2b31",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=502, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
-   "issue": "https://github.com/jlevy/squares/issues/798",
-   "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
-   "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
-  },
-  {
-   "id": "amundsk-issue798-n504",
-   "kind": "url",
-   "url": "https://gist.githubusercontent.com/amundsk/e4df936fb09c68446598d4c8309d0166/raw/c9be7b70e2220c2eccb2c5ea746094bc85dda405/s504_amund.input.txt",
-   "file": "s504_amund.input.txt",
-   "sha256": "6447beb717807e7762c7f7c1b19bfc3e2757837aaf4355b3697f62a04fea6d5b",
-   "license": "CC0-1.0",
-   "credit": "Amund Kristiansen (GitHub @amundsk), input packing for n=504, dedicated to the public domain under CC0 1.0; retained in the jlevy/squares issue packet https://github.com/jlevy/squares/issues/798.",
    "issue": "https://github.com/jlevy/squares/issues/798",
    "gist": "amundsk/e4df936fb09c68446598d4c8309d0166",
    "revision": "c9be7b70e2220c2eccb2c5ea746094bc85dda405"
@@ -201,6 +118,15 @@
    "sha256": "9f73e508834ece5bf76c2bed606606a4f3bb93db38075878dd6a38e33ed4a967",
    "license": "CC0 (our generated layouts); solver MIT",
    "credit": "Generated by this project by running evand/square-packing fq (MIT) in kick and shrink/hop modes from the v1.6 layouts (a full sweep of all 76 replaced layouts, kick and shrink modes, seeds 1-2). Puzzles: 405, 446, 465, 501, 546, 582, 598, 600, 601, 646, 649, 682, 683, 690, 694, 704, 736, 737, 739, 750, 755, 791, 794, 816, 848, 860, 915, 919, 923, 924, 928, 934, 976, 977, 980, 991, 997."
+  },
+  {
+   "id": "alex18_refresh",
+   "kind": "repo-file",
+   "file": "selected.csv",
+   "path": "data/alex18_refresh.csv",
+   "sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "license": "Other (specified in the dataset description); public credited merge",
+   "credit": "Generated by this project by selecting whole puzzles from alexchilton/squares-in-squares-starter-kit v18 best_current.csv (2026-10-28), which credits kmmmvs, aqibrazadev, kirilltym, avazaku, seshurajup, prvsiyan, lightningv08, malyshevdanil, Couzo and others. Puzzles: 307, 333, 338, 342, 343, 365, 370, 376, 379, 410, 413, 414, 415, 416, 417, 418, 419, 420, 423, 456, 457, 458, 459, 460, 461, 462, 463, 465, 494, 495, 498, 499, 500, 501, 502, 503, 504, 506, 507, 508, 509, 532, 539, 542, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 587, 588, 591, 594, 596, 597, 598, 599, 600, 601, 602, 604, 638, 643, 644, 646, 647, 648, 649, 651, 652, 653, 654, 683, 690, 691, 693, 694, 695, 697, 698, 699, 701, 702, 703, 704, 705, 706, 736, 738, 739, 742, 743, 744, 745, 747, 750, 752, 753, 754, 756, 757, 758, 759, 761, 790, 794, 798, 799, 800, 801, 802, 804, 805, 806, 807, 808, 809, 810, 811, 814, 815, 816, 817, 849, 851, 856, 857, 858, 859, 860, 861, 862, 864, 865, 866, 867, 868, 869, 871, 872, 873, 874, 875, 907, 908, 910, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 926, 927, 928, 929, 931, 933, 968, 969, 978, 982, 983, 984, 985, 986, 988, 989, 990, 991, 995, 997."
   }
  ]
 }

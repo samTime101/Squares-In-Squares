@@ -4,6 +4,47 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.10.0 — 2026-10-28 — 22.265400504000624
+
+**Gain: 0.000339426708** over v1.9.0, **0.026000250537** over the v4 baseline.
+216 whole puzzles differ from v4. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.9.0) | 22.265739930709113 |
+| New total | 22.265400504000624 |
+| Gain this jump | 0.000339426708 |
+| Gain vs v4 baseline | 0.026000250537 |
+| Puzzles different from v4 | 216 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `cbec3b7ea3112eb58833fc7701a275a034cf13953f085bbcfdd865e52a61167a` |
+
+Trigger: an `fq quench` sweep (kick and shrink modes, `--loosen 1.02`,
+`--hops 8`, `--hop-sigma 0.01`, seed 1) over the 183 alexchilton v18 layouts.
+Seven whole puzzles improved; `n = 370` is the largest at `0.000192` of the
+metric, and `n = 744` enters the all-time top ten:
+
+| n | ΔL | contribution `ΔL/sqrt(n)` |
+|---:|---:|---:|
+| 370 | 0.003697972635 | 0.000192248443 |
+| 456 | 0.001881149030 | 0.000088092875 |
+| 744 | 0.001599785804 | 0.000058650993 |
+| 704 | 0.000007460716 | 0.000281186 |
+| 547 | 0.000001783100 | 0.000076240 |
+| 602 | 0.000001676441 | 0.000068327 |
+| 643 | 0.000000219214 | 0.000008645 |
+
+The layouts are stored whole in `data/fq_v20_refinement.csv` (4,066 rows,
+sha256 `ad79a038…`), `repr(float)` text, no row splicing. `n = 704` came from
+the kick run, the other six from shrink. Credit: evand’s MIT-licensed
+[`square-packing`](https://github.com/evand/square-packing) `fq` solver; output
+released here as CC0.
+
+Validation: the seven-puzzle subset scored **0 rejected**; the full 1,000-puzzle
+file scored **0 rejected** at exactly `22.265400504000624`; `make reproduce`,
+`make verify` and `make from-sources` all match byte-for-byte.
+
 ## v1.9.0 — 2026-10-28 — 22.265739930709113
 
 **Gain: 0.000180006207** over v1.8.0, **0.025660823828** over the v4 baseline.

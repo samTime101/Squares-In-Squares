@@ -136,6 +136,15 @@
    "sha256": "4ff487eddc128eeb57c15df49d76404e22941e46477c0f5c34237c6779c80f4f",
    "license": "Public GitHub repository without an explicit project license file; public data, credited upstream",
    "credit": "n=130 layout from franciscouzo/square-packing commit 3a4d95c (certificates/n130.json, \"verified source certificate\"; rational side 466915711841738962256077475351530705109199164124122993/39228601764570445403995003040207131754000000000000000). Credit: Francisco Couzo (square-packing live search), refining the packing of PingYou Ltd (BuddenPing); earlier construction credit Nate Chaoweeraprasit (itsnaka) and the jlevy/squares project."
+  },
+  {
+   "id": "fq_v20_refinement",
+   "kind": "repo-file",
+   "file": "selected.csv",
+   "path": "data/fq_v20_refinement.csv",
+   "sha256": "ad79a03859bc1ff2e89e07ebb87cfb474bf5cb6306441dadcb09f41afbd7558c",
+   "license": "CC0 (our own refinement; evand/square-packing fq is MIT)",
+   "credit": "Whole-puzzle fq kick/shrink refinements run here (seed 1) on the v1.8 alexchilton layouts, using evand/square-packing fq (MIT). No upstream rows are spliced."
   }
  ]
 }

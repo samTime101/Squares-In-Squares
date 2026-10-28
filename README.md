@@ -1,15 +1,15 @@
-# Squares in Squares — reproducible 22.2654005040
+# Squares in Squares — reproducible 22.2653474756
 
 Reproducible pipeline and validated result for the Kaggle competition
 **“Packing N Unit Squares into the Smallest Square”** (`squares-in-squares`).
 
 | | official metric v17 |
 |---|---:|
-| **Submitted result** | **22.265400504000624** |
-| Previous result (v1.9.0) | 22.265739930709113 |
+| **Submitted result** | **22.26534747560024** |
+| Previous result (v1.10.0) | 22.265400504000624 |
 | Previous baseline (v4) | 22.291400754537293 |
-| Improvement vs v1.9 | **0.000339426708** |
-| Improvement vs v4 | **0.026000250537** |
+| Improvement vs v1.10 | **0.000053028400** |
+| Improvement vs v4 | **0.026053278937** |
 | Puzzles replaced | 216 of 1000 |
 | Rows | 500,500 |
 | Rejected puzzles | **0** |
@@ -20,8 +20,8 @@ official metric from the submitted decimal text.
 
 The submitted file:
 
-- sha256 `cbec3b7ea3112eb58833fc7701a275a034cf13953f085bbcfdd865e52a61167a`
-- committed (gzipped) as `data/submission_22.265400504.csv.gz`
+- sha256 `27847666ee8515ff9bb0d84dd181fc140c61bbe18b24e9bd0d4c02c2085481f9`
+- committed (gzipped) as `data/submission_22.265347476.csv.gz`
 - rebuilt byte-for-byte by `make reproduce`
 - re-scored against metric v17 by `make verify`, with **0 rejected** puzzles
 
@@ -40,7 +40,7 @@ Expected final lines of `make verify`:
 ```
 structure: OK (500,500 rows, 1000 puzzles, ids and decimal literals valid)
 sha256: matches the submitted file
-official total: 22.265400504000624  rejected=0
+official total: 22.26534747560024  rejected=0
 official metric: OK (exact total, per-puzzle L matches, 0 rejected)
 ```
 
@@ -49,7 +49,7 @@ To submit (this repository does not submit for you):
 ```bash
 kaggle competitions submit -c squares-in-squares \
   -f submission.csv \
-  -m "fq sweep on alexchilton v18, official 22.2654005040, 0 rejected"
+  -m "fault-line DP on alexchilton v18, official 22.2653474756, 0 rejected"
 ```
 
 ## What the metric enforces
@@ -87,12 +87,13 @@ public sources (pinned by sha256)
         ├── 2 layouts refined with fq from v1.5 (binary64 text, whole puzzles, v1.6)
         ├── 12 layouts refined with fq from v1.6 (binary64 text, whole puzzles, v1.7)
         ├── 7 layouts refined with fq from v1.9  (binary64 text, whole puzzles, v1.10)
+        ├── 2 layouts replaced by fault-line DP  (decimal text, whole puzzles, v1.11)
         │
              manifests/selections.json  (per-puzzle L, layout sha256)
                     │
              scripts/merge_final.py      (whole-puzzle replacement)
                     │
-             submission.csv  ........... 22.265400504000624, 0 rejected
+             submission.csv  ........... 22.26534747560024, 0 rejected
 ```
 
 ### 1. Baseline
@@ -150,7 +151,11 @@ up one new public record: `franciscouzo/square-packing` commit `3a4d95c` landed
 `11.904483032526690` by `0.002052387`. A rescan of every refreshed GitHub
 repository (bestbryant’s 2026-10-28 maintenance cycle, couzo, TheSnakeFang,
 nayan268, rushikesh648, Ujjwalupreti and amin076) found no other win above
-`1e-7`.
+`1e-7`. v1.10 ran evand’s `fq` kick/shrink refiner (seed 1) over the 183 v18
+layouts and kept seven whole-puzzle refinements. v1.11 extended alexchilton’s
+CC0 fault-line dynamic program across every band for `50 ≤ n ≤ 1000`, using the
+cached gadget portfolio, and found two further whole-puzzle wins at `n = 856`
+and `n = 917`.
 `manifests/selections.json` stores the baseline and final `L` text, the
 `1/sqrt(n)` contribution of each replacement, and a sha256 of the canonical
 layout text.
@@ -199,13 +204,13 @@ The gain is concentrated in a few puzzles:
 | 737 | 0.014393618 | 0.000530196 | 0.004987377 |
 | 736 | 0.014009928 | 0.000516413 | 0.005503790 |
 | 792 | 0.014375968 | 0.000510828 | 0.006014618 |
-| 917 | 0.013815883 | 0.000456241 | 0.006470859 |
-| 744 | 0.012282193 | 0.000450287 | 0.006921146 |
+| 917 | 0.015415665 | 0.000509070 | 0.006523688 |
+| 744 | 0.012282193 | 0.000450287 | 0.006973975 |
 
-The top 10 contribute `0.006921146` of the `0.026000251` total (26.6%).
-`917` is the biggest single v1.8 win; the v1.10 `fq` pass adds the next-largest
-`n = 744` entry. The full 216-row breakdown is in `manifests/selections.json`
-and `CHANGELOG.md`.
+The top 10 contribute `0.006973975` of the `0.026053279` total (26.8%).
+`917` is the biggest single v1.8 win and is upgraded further by the v1.11
+fault-line DP; the v1.10 `fq` pass adds the next-largest `n = 744` entry. The
+full 216-row breakdown is in `manifests/selections.json` and `CHANGELOG.md`.
 
 Source attribution of the 216 replacements:
 
@@ -213,6 +218,9 @@ Source attribution of the 216 replacements:
   [`alexchilton/squares-in-squares-starter-kit`](https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit)
   (dataset **v18**, 2026-10-28, sha256 `c26e41f4…`), itself a credited merge of
   public layouts; stored whole in `data/alex18_refresh.csv`;
+- 2 computed here with the CC0 fault-line DP in the same
+  `alexchilton/squares-in-squares-starter-kit` project (`n = 856, 917`), stored
+  whole in `data/fault_dp_v21.csv`;
 - 1 from `franciscouzo/square-packing` commit `3a4d95c` (`n = 130`,
   `certificates/n130.json`, exact rational side
   `466915711841738962256077475351530705109199164124122993/39228601764570445403995003040207131754000000000000000`),
@@ -234,6 +242,8 @@ Source attribution of the 216 replacements:
   [`square-packing`](https://github.com/evand/square-packing) `fq` solver
   (`n = 370, 456, 547, 602, 643, 704, 744`), stored whole in
   `data/fq_v20_refinement.csv` (CC0);
+- 2 replaced here in v1.11 with alexchilton’s CC0 fault-line dynamic program
+  (`n = 856, 917`), stored whole in `data/fault_dp_v21.csv` (CC0);
 - 12 refined here with the same `fq` solver in v1.7, stored whole in
   `data/fq_v17_refinement.csv` (CC0);
 - 2 refined here in v1.6 with a second `fq` sweep from the v1.5 layouts
@@ -244,8 +254,9 @@ Source attribution of the 216 replacements:
   `data/fq_v13_refinement.csv` (CC0).
 
 The five `fq` passes now supply `0.002972313`, or 11.4%, of the
-`0.026000251` total: `0.000003640` from v1.3, `0.000510828` from v1.5,
+`0.026053279` total: `0.000003640` from v1.3, `0.000510828` from v1.5,
 `0.000456124` from v1.6, `0.001662294` from v1.7 and `0.000339426` from v1.10.
+The v1.11 fault-line DP adds `0.000053028` at `n = 856, 917`.
 v1.8 superseded 44 of the layouts those passes had produced, so their
 contribution is smaller than at the v1.7 peak even though no `fq` layout was
 ever made worse. `n = 923`
@@ -272,7 +283,9 @@ data/
   fq_v16_refinement.csv         2 layouts refined in v1.6 (second fq sweep)
   fq_v17_refinement.csv         12 layouts still from the v1.7 sweep
   fq_v20_refinement.csv         7 layouts from the v1.10 fq sweep
-  submission_22.265400504.csv.gz  the validated result (v1.10.0)
+  fault_dp_v21.csv              2 layouts from the v1.11 fault-line DP
+  submission_22.265347476.csv.gz  the validated result (v1.11.0)
+  submission_22.265400504.csv.gz  previous validated result (v1.10.0)
   submission_22.265739931.csv.gz  previous validated result (v1.9.0)
   submission_22.265919937.csv.gz  previous validated result (v1.8.0)
   submission_22.280477557.csv.gz  previous validated result (v1.7.0)

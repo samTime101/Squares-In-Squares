@@ -4,6 +4,41 @@ All totals below are the **official competition metric v17**, run on the exact
 decimal text that would be submitted. Lower is better. A candidate only counts
 if it has **0 rejected puzzles**.
 
+## v1.11.0 — 2026-10-28 — 22.26534747560024
+
+**Gain: 0.000053028400** over v1.10.0, **0.026053278937** over the v4 baseline.
+216 whole puzzles differ from v4. 500,500 rows; 0 rejected.
+
+| | value |
+|---|---:|
+| Previous total (v1.10.0) | 22.265400504000624 |
+| New total | 22.26534747560024 |
+| Gain this jump | 0.000053028400 |
+| Gain vs v4 baseline | 0.026053278937 |
+| Puzzles different from v4 | 216 / 1000 |
+| Rows | 500,500 |
+| Rejected | 0 |
+| sha256 | `27847666ee8515ff9bb0d84dd181fc140c61bbe18b24e9bd0d4c02c2085481f9` |
+
+Trigger: extending alexchilton’s CC0 **fault-line dynamic program**
+(`fault_dp.py`, in the same `squares-in-squares-starter-kit` project as the v18
+layouts) across **every band** for `50 ≤ n ≤ 1000`, seeded with the cached
+gadget portfolio, produced two whole-puzzle wins over the v1.10 layouts:
+
+| n | ΔL vs v1.10 | contribution `ΔL/sqrt(n)` | cumulative vs v4 |
+|---:|---:|---:|---:|
+| 856 | 0.000005820810 | 0.000000198951 | 0.000272858236 |
+| 917 | 0.001599781796 | 0.000052829449 | 0.000509070109 |
+
+Both were already alexchilton v18 layouts; the fault-line DP improves them
+in place. The layouts are stored whole in `data/fault_dp_v21.csv` (1,773 rows,
+sha256 `0586a327…`), plain decimal text, with no row splicing. Credit:
+alexchilton’s CC0 fault-line DP; output released here as CC0.
+
+Validation: the two-puzzle subset scored **0 rejected**; the full 1,000-puzzle
+file scored **0 rejected** at exactly `22.26534747560024`; `make reproduce`,
+`make verify` and `make from-sources` all match byte-for-byte.
+
 ## v1.10.0 — 2026-10-28 — 22.265400504000624
 
 **Gain: 0.000339426708** over v1.9.0, **0.026000250537** over the v4 baseline.

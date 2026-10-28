@@ -145,6 +145,15 @@
    "sha256": "ad79a03859bc1ff2e89e07ebb87cfb474bf5cb6306441dadcb09f41afbd7558c",
    "license": "CC0 (our own refinement; evand/square-packing fq is MIT)",
    "credit": "Whole-puzzle fq kick/shrink refinements run here (seed 1) on the v1.8 alexchilton layouts, using evand/square-packing fq (MIT). No upstream rows are spliced."
+  },
+  {
+   "id": "fault_dp_v21",
+   "kind": "repo-file",
+   "file": "selected.csv",
+   "path": "data/fault_dp_v21.csv",
+   "sha256": "0586a32726a3799e3122f9935821f21c2332eb8f8d6ce568262f3c243aa4671c",
+   "license": "CC0 (our own refinement; alexchilton fault_dp is CC0)",
+   "credit": "Whole-puzzle fault-line DP replacement layouts for n=856 and n=917, computed here with alexchilton fault_dp (CC0). No upstream rows are spliced."
   }
  ]
 }

@@ -2,11 +2,11 @@
  "format_version": 1,
  "min_gain": 1e-09,
  "baseline_total": 22.291400754537293,
- "final_total": 22.265400504000624,
- "gain": 0.026000250536668545,
+ "final_total": 22.26534747560024,
+ "gain": 0.026053278937052227,
  "n_replaced": 216,
- "expected_final_sha256": "cbec3b7ea3112eb58833fc7701a275a034cf13953f085bbcfdd865e52a61167a",
- "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5-v1.7 added fq kick/shrink refinements; v1.8 replaced or upgraded 183 puzzles with alexchilton v18 best_current.csv; v1.9 adds the certified n=130 record from franciscouzo/square-packing commit 3a4d95c, stored whole in data/couzo_n130.csv; v1.10 refines 7 of the v18 layouts with fq kick/shrink (seed 1), stored whole in data/fq_v20_refinement.csv.",
+ "expected_final_sha256": "27847666ee8515ff9bb0d84dd181fc140c61bbe18b24e9bd0d4c02c2085481f9",
+ "note": "One entry per puzzle replaced relative to the baseline. Layout text is copied verbatim from CSV sources; amundsk angles are converted from degrees to radians; binary npz layouts are dilated about the origin by eps to convert float64 contacts into certified gaps. v1.4 refreshed 14 puzzles from kmmmvs v59 and alexchilton v17; v1.5-v1.7 added fq kick/shrink refinements; v1.8 replaced or upgraded 183 puzzles with alexchilton v18 best_current.csv; v1.9 adds the certified n=130 record from franciscouzo/square-packing commit 3a4d95c, stored whole in data/couzo_n130.csv; v1.10 refines 7 of the v18 layouts with fq kick/shrink (seed 1), stored whole in data/fq_v20_refinement.csv; v1.11 replaces n=856 and n=917 with fault-line DP layouts stored whole in data/fault_dp_v21.csv.",
  "replaced": [
   {
    "n": 130,
@@ -1923,14 +1923,14 @@
   {
    "n": 856,
    "L_baseline": "29.76100770460987050961566084581115985775545307622625",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "fault_dp_v21/selected.csv",
+   "source_sha256": "0586a32726a3799e3122f9935821f21c2332eb8f8d6ce568262f3c243aa4671c",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "60bcbbfb59864c6384ab8525068578b62e2c48c09e76a13861b81bd0cfc6192b",
-   "L_final": "29.75303038167699990000000000000000000000000000000000",
-   "delta_L": 0.007977322932870123,
-   "contribution": 0.00027265928461205644
+   "layout_sha256": "9a25c1ba91a4ce0bc676d0f2f4219f2a721cf48205119e41ace9454708a3acf0",
+   "L_final": "29.75302456086711783000000000000000000000000000000000",
+   "delta_L": 0.007983143742752219,
+   "contribution": 0.00027285823579802077
   },
   {
    "n": 857,
@@ -2211,14 +2211,14 @@
   {
    "n": 917,
    "L_baseline": "30.78427000101194400000000000000000000000000000000000",
-   "source": "alex18_refresh/selected.csv",
-   "source_sha256": "538fe5888387f92367e39baba17eb45096751c6c49eb43aa34ff0d2e706f972d",
+   "source": "fault_dp_v21/selected.csv",
+   "source_sha256": "0586a32726a3799e3122f9935821f21c2332eb8f8d6ce568262f3c243aa4671c",
    "kind": "csv",
    "transform": "verbatim",
-   "layout_sha256": "69926db5a8ce6e939e3efd1c83537d9bbbc740b7784b6b81d185808cb751566d",
-   "L_final": "30.77045411775229590000000000000000000000000000000000",
-   "delta_L": 0.013815883259646,
-   "contribution": 0.0004562406602550615
+   "layout_sha256": "91cdb07734acbe45e60b27a0412d7053316755e71a994b42fd1f18e56421293e",
+   "L_final": "30.76885433595647587000000000000000000000000000000000",
+   "delta_L": 0.015415665055467542,
+   "contribution": 0.0005090701094529661
   },
   {
    "n": 918,
